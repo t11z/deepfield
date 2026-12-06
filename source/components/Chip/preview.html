@@ -1,0 +1,23 @@
+<!-- @dsCard group="Status" height=98 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Chip — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function both(fn) {
+    return h('div', {className:'ts-split'},
+      h('div', {className:'ts-stack'}, h('div', {className:'ts-label'}, 'Stage'), fn('stage')),
+      h(T.Register, {value:'compact', className:'ts-stack'}, h('div', {className:'ts-label'}, 'Compact'), fn('compact')));
+  }
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+both(function () { return h('div', {className:'ts-row', style:{gap:8}}, h(T.Chip, {selected:true, count:4, onClick:function () {}}, 'All'), h(T.Chip, {tone:'ok', count:3, onClick:function () {}}, 'Online'),
+  h(T.Chip, {tone:'alert', count:1, onClick:function () {}}, 'Offline'), h(T.Chip, null, 'Windows 11')); })
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

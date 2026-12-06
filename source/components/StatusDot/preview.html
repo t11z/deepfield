@@ -1,0 +1,17 @@
+<!-- @dsCard group="Status" height=60 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>StatusDot — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {className:'ts-row', style:{gap:28}}, h(T.StatusDot, {tone:'ok'}, 'Online'), h(T.StatusDot, {tone:'alert'}, 'Offline'), h(T.StatusDot, {tone:'neutral'}, 'Idle'), h(T.StatusDot, {tone:'accent'}, 'Syncing'))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

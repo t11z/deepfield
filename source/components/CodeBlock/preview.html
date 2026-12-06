@@ -1,0 +1,18 @@
+<!-- @dsCard group="Daten" height=182 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>CodeBlock — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {className:'ts-split'}, h(T.CodeBlock, {title:'.github/workflows/pqc.yml', lang:'yaml', code:'# runs on every push\nsteps:\n  - run: pqc-check scan ./certs\n  - run: pqc-check report --sarif'}),
+  h(T.CodeBlock, {lang:'bash', code:'$ pqc-check scan ./certs\n$ pqc-check report --sarif > report.sarif'}))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

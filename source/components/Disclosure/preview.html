@@ -1,0 +1,18 @@
+<!-- @dsCard group="Flächen" height=241 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Disclosure — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {style:{maxWidth:640}}, h(T.Disclosure, {title:'Does a scan need network access?', defaultOpen:true}, 'No. Checks read local files and never call out.'),
+  h(T.Disclosure, {title:'Which exit codes exist?'}, 'Zero for a clean scan, two when a check fails.'), h(T.Disclosure, {title:'Can I add my own checks?'}, 'Yes, as a module next to the built-in ones.'))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

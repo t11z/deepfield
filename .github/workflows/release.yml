@@ -1,0 +1,29 @@
+name: release
+
+# Tags every new export on main as v<version>, so projects can pin it.
+on:
+  push:
+    branches: [main]
+    paths: [package.json]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag version
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          artifact="$(node -p "require('./dist/version.json').artifact.version")"
+          if git rev-parse -q --verify "refs/tags/$v" >/dev/null; then
+            echo "$v exists"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$v" -m "deepfield $v (artifact $artifact)"
+          git push origin "$v"

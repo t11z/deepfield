@@ -1,0 +1,43 @@
+<!-- @dsCard group="Schauseiten" height=858 width=1200 subtitle="Stage-Register aus Komponenten: Hero mit Live-Szene, Glas-Panels, Slides. Szene und Tönung unten rechts umschaltbar" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Stage — preview</title>
+<style>body.ts-canvas { padding: 0; } #root { width: 1200px; }</style></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function App() {
+    var s = React.useState('o'), tint = s[0], v = React.useState('pulsar');
+    var rows = [{id:1, host:'atlas-desktop', state:'Online', seen:'now'}, {id:2, host:'vega-laptop', state:'Online', seen:'2 min'}, {id:3, host:'lyra-mini', state:'Offline', seen:'3 h'}];
+    var cols = [{key:'host', label:'Host', mono:true}, {key:'state', label:'State', render:function (v) { return h(T.StatusDot, {tone:v === 'Online' ? 'ok' : 'alert'}, v); }}, {key:'seen', label:'Seen', align:'right'}];
+    return h(T.Tint, {tint:tint},
+      h(T.Hero, {kicker:'Selected open-source works', title:['Systems built', h('br', {key:1}), 'for autonomy.'],
+        text:'Agent protocols, local media engines, zero-knowledge cryptography and interactive worlds.',
+        actions:[h(T.Button, {key:1, variant:'primary'}, 'Explore works'), h(T.Button, {key:2}, 'GitHub ↗')],
+        art:h(T.Scene, {variant:v[0], focus:0.72}),
+        nav:h(T.TopBar, {bare:true, style:{height:72, padding:'0 48px'}, brand:h(T.Brand, {glyph:false}), linksAlign:'end', links:[{id:'works', label:'Works'}, {id:'about', label:'About'}, {id:'github', label:'GitHub'}]}),
+        corner:h('div', {className:'ts-row', style:{gap:20}}, h(T.SegmentedControl, {size:'compact', 'aria-label':'Scene', options:[{value:'pulsar', label:'Pulsar'}, {value:'core', label:'Core'}], value:v[0], onChange:v[1]}), h(T.TintPicker, {value:tint, onChange:s[1]}))}),
+      h('div', {style:{display:'grid', gridTemplateColumns:'1.12fr 1fr 1fr', gap:20, padding:'24px 48px 32px', borderTop:'1px solid var(--line)', alignItems:'start'}},
+        h(T.Panel, {title:'Fleet', actions:h(T.Chip, {tone:'ok'}, '3 of 4 online')},
+          h('div', {className:'ts-row', style:{gap:20, marginBottom:12, flexWrap:'nowrap'}}, h(T.RingGauge, {value:75}),
+            h(T.StatGroup, null, h(T.Stat, {label:'CPU avg', value:'23', unit:'%'}), h(T.Stat, {label:'Updates', value:'2', unit:'pending'}))),
+          h(T.Table, {caption:'Devices', columns:cols, rows:rows})),
+        h(T.Panel, {title:'CI integration'},
+          h('p', {style:{margin:'0 0 14px'}}, 'Run the readiness checks on every push. A failing check blocks the merge.'),
+          h(T.CodeBlock, {title:'pqc.yml', lang:'yaml', code:'steps:\n  - run: pqc-check scan ./certs\n  - run: pqc-check report --sarif', style:{marginBottom:14}}),
+          h(T.Callout, {title:'Deterministic.'}, 'Same input, same verdict.')),
+        h(T.Panel, null,
+          h(T.Slide, {kicker:'01 — Thesis', title:'Autonomy needs verification.', page:'01', art:h(T.OrbitMotif, {variant:'cross'}), style:{borderRadius:12}}),
+          h('div', {style:{display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10, marginTop:12}},
+            h(T.Slide, {layout:'statement', title:'Same input, same verdict.', footer:'', style:{borderRadius:8}}),
+            h(T.Slide, {layout:'number', number:'12', unit:'works', footer:'', style:{borderRadius:8}}),
+            h(T.Slide, {layout:'content', theme:'light', title:'Three checks on every push.', footer:'', style:{borderRadius:8}})))));
+  }
+  function mount() { ReactDOM.createRoot(document.getElementById('root')).render(h(App)); }
+  /* Scene needs three.js r158 on the page; without it the SVG motif stands in */
+  var s3 = document.createElement('script'); s3.src = 'https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
+  s3.onload = s3.onerror = mount; document.head.appendChild(s3);
+</script>
+</body>
+</html>

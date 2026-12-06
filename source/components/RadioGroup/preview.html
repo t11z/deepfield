@@ -1,0 +1,22 @@
+<!-- @dsCard group="Formulare" height=178 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>RadioGroup — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function both(fn) {
+    return h('div', {className:'ts-split'},
+      h('div', {className:'ts-stack'}, h('div', {className:'ts-label'}, 'Stage'), fn('stage')),
+      h(T.Register, {value:'compact', className:'ts-stack'}, h('div', {className:'ts-label'}, 'Compact'), fn('compact')));
+  }
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+both(function () { return h(T.RadioGroup, {legend:'Update window', defaultValue:'night', options:[{value:'now', label:'Now'}, {value:'night', label:'Tonight, 02:00'}, {value:'manual', label:'Manual'}]}); })
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

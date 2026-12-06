@@ -1,0 +1,22 @@
+<!-- @dsCard group="Formulare" height=94 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Checkbox — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function both(fn) {
+    return h('div', {className:'ts-split'},
+      h('div', {className:'ts-stack'}, h('div', {className:'ts-label'}, 'Stage'), fn('stage')),
+      h(T.Register, {value:'compact', className:'ts-stack'}, h('div', {className:'ts-label'}, 'Compact'), fn('compact')));
+  }
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+both(function () { return h('div', {className:'ts-row', style:{gap:24}}, h(T.Checkbox, {label:'Install updates', defaultChecked:true}), h(T.Checkbox, {label:'Reboot after'}), h(T.Checkbox, {label:'Locked', disabled:true, defaultChecked:true})); })
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

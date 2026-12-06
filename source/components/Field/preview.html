@@ -1,0 +1,24 @@
+<!-- @dsCard group="Formulare" height=272 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Field — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function both(fn) {
+    return h('div', {className:'ts-split'},
+      h('div', {className:'ts-stack'}, h('div', {className:'ts-label'}, 'Stage'), fn('stage')),
+      h(T.Register, {value:'compact', className:'ts-stack'}, h('div', {className:'ts-label'}, 'Compact'), fn('compact')));
+  }
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+both(function () { return h('div', {className:'ts-stack'},
+  h(T.Field, {label:'Host name', hint:'Lowercase letters, digits and hyphens.'}, h(T.Input, {defaultValue:'atlas-desktop'})),
+  h(T.Field, {label:'Address', error:'Not a valid IPv4 address.'}, h(T.Input, {defaultValue:'10.0.4.'}))); })
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

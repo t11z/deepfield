@@ -1,0 +1,8 @@
+# Everything the export writes. Never edit these by hand: CI rejects it.
+source/** linguist-generated=true
+dist/** linguist-generated=true
+reference/** linguist-generated=true
+MANIFEST.json linguist-generated=true
+CHANGELOG.md linguist-generated=true
+*.woff2 binary
+*.png binary

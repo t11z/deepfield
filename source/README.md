@@ -59,14 +59,16 @@ Dark ist der Standard für Marketing, Admin und Slides. Light ist der Standard f
 - Das Zeichen ist immer einfarbig: `ink` in der Wortmarke der Marke, `accent` vor einem Projektnamen, `on-accent` auf einer Akzentfläche.
 - Das App-Symbol ist ein Quadrat in `accent` mit gerundeten Ecken (14 von 64) und dem Zeichen in `on-accent` auf 70 % der Fläche.
 - Halte ringsum ein Viertel der Zeichenhöhe frei.
-- Nimm im Code `Glyph` und `Brand`. Die Dateien der Gruppe Logos sind für Favicon, Export und Orte ohne die Bibliothek.
+- Nimm im Code `Glyph` und `Brand`. Die Dateien unter `assets/Logos/` sind für Favicon und Export. Projekte ohne React betten `inline/mark.svg` (ab 24px) oder `inline/mark-small.svg` (darunter) als Inline-SVG mit der Klasse `ts-glyph` ein.
+- Name, Zeichen und Wortmarke sind von der MIT-Lizenz des Systems ausgenommen (Abschnitt Lizenz).
 - Drehe und spiegle das Zeichen nie, richte die Achse nie auf, fülle die Schleifen nie. Das Orbit-Motiv der Szene (`OrbitMotif`) ist Bildsprache und steht nie anstelle des Zeichens.
 
 ## Die Szene
 
-- Die Szene hat zwei Varianten. `pulsar` ist das Logo in drei Dimensionen: ein dichter Stern, Dipol-Feldlinien und zwei Strahlen, die um die Rotationsachse schwenken; der Stern flammt auf, wenn ein Strahl den Betrachter streift. `core` zeigt einen Glaskern (verformte Kugel mit Fresnel-Rand und Streiflichtern), eine geneigte Staubscheibe mit dünnem Halo und drei Haarlinien-Orbits.
-- Eine Seite zeigt genau eine Variante.
+- Die Szene hat zwei Varianten. `pulsar` ist der Standard und das Logo in drei Dimensionen: ein dichter Stern, Dipol-Feldlinien und zwei Strahlen, die um die Rotationsachse schwenken; der Stern flammt auf, wenn ein Strahl den Betrachter streift. `core` zeigt einen Glaskern (verformte Kugel mit Fresnel-Rand und Streiflichtern), eine geneigte Staubscheibe mit dünnem Halo und drei Haarlinien-Orbits.
+- Eine Seite zeigt genau eine Variante. Ohne Angabe läuft `pulsar`.
 - Licht: beide Varianten nehmen ihre Farbe aus `accent`.
+- Technik: mit React die Komponente `Scene`, ohne React das Skript `standalone/scene.js` auf einem Element `ts-scene` mit `data-scene`. Beide führen denselben Code aus und brauchen three.js r158 auf der Seite.
 - Ort: live (Three.js) im Hero von Marketing-Seiten, auf Titel-Slides, im Login, in Leerzuständen und im Dashboard-Kopf. Nie hinter Tabellen, Formularen oder Fließtext.
 - Grund: die Szene malt immer ihren eigenen dunklen Grund. Auf hellen Seiten steht sie als dunkles Fenster, der `Hero` bleibt dunkel.
 - Platz: die Szene steht rechts, der Text links auf freiem `void`.
@@ -79,6 +81,7 @@ Dark ist der Standard für Marketing, Admin und Slides. Light ist der Standard f
 - Die Bibliothek liegt als `window.TSprock` in `components/bundle.js`, ihre Stile in `components/bundle.css`. Lade in dieser Reihenfolge: `tokens.css`, `bundle.css`, React 18 mit ReactDOM 18, `bundle.js`. `Scene` braucht zusätzlich three.js r158 als klassisches Build (`window.THREE`).
 - Setze die Klasse `ts-canvas` auf `body`: Grund `void`, Text `ink-soft`, Schrift des Registers.
 - Umschließe eine Projektseite mit `Tint` und jeden Werkzeugbereich mit `Register value="compact"`. Ohne beides gelten `tint-o` und Stage. Jede Komponente lässt sich über `size` auch einzeln einem Register zuweisen.
+- Projekte ohne React laden nur `tokens.css` und `bundle.css` und schreiben das HTML selbst. Tönung, Register und Theme schalten sie mit `data-tint`, `data-register` und `data-theme`. Die Live-Szene startet `standalone/scene.js`. Der Abschnitt Klassen-API nennt alle Klassen und das HTML jeder Komponente; halte dich daran.
 - Hilfsklassen: `ts-row` (Zeile mit Umbruch), `ts-stack` (Spalte), `ts-split` (zwei Spalten), `ts-label` (Label in Versalien).
 - Baue Ansichten aus den Komponenten. Fehlt etwas, schreibe es mit Tokens und den Register-Variablen (`--ts-ctl-h`, `--ts-row`, `--ts-title`, `--ts-text`, `--ts-label`), damit es beiden Registern folgt.
 
@@ -101,4 +104,4 @@ Die Schauseiten Stage, Compact, Docs und Spectrum zeigen die Register als ganze 
 
 - Die Marke spricht Englisch, in kurzen Aussagesätzen ohne Ausrufezeichen und ohne Emoji.
 - Schaltflächen beginnen mit einem Verb: "Explore works", "Add device", "Open session".
-- Projektnamen behalten ihre Schreibweise (`kenny`, `pqc-check`, `PRIMACY2`).
+- Projektnamen behalten ihre Schreibweise (`vesta`, `pqc-check`, `PRIMACY2`).

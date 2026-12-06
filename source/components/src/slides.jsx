@@ -1,4 +1,4 @@
-import { React, cx, useTintStyle } from './util.js';
+import { React, cx, useTint } from './util.js';
 
 export function BigNumber({ value, unit, caption, className, ...rest }) {
   return (
@@ -10,9 +10,9 @@ export function BigNumber({ value, unit, caption, className, ...rest }) {
 }
 
 export function Slide({ layout = 'title', kicker, title, text, number, unit, footer = 'tsprock.dev', page, art, theme, tint, className, style, children, ...rest }) {
-  const tStyle = useTintStyle(tint);
+  const t = useTint(tint);
   return (
-    <section className={cx('ts-slide', 'ts-slide--' + layout, className)} data-theme={theme} style={{ ...(theme || tint ? tStyle : null), ...style }} {...rest}>
+    <section className={cx('ts-slide', 'ts-slide--' + layout, className)} data-theme={theme} data-tint={theme || tint ? t : undefined} style={style} {...rest}>
       {art ? <div className="ts-slide__art">{art}</div> : null}
       <div className="ts-slide__in">
         {kicker ? <div className="ts-slide__kicker">{kicker}</div> : null}

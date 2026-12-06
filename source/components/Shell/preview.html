@@ -9,7 +9,7 @@
   function mount() {
   ReactDOM.createRoot(document.getElementById('root')).render(
 h(T.Register, {value:'compact'}, h(T.Shell, {style:{border:'1px solid var(--line)', borderRadius:12, overflow:'hidden', minHeight:260},
-  side:[h(T.Brand, {key:1, name:'kenny', style:{padding:'2px 8px 0'}}), h(T.SideNav, {key:2, value:'fleet', sections:[{items:[{id:'fleet', label:'Fleet'}, {id:'devices', label:'Devices'}, {id:'alerts', label:'Alerts', badge:1}]}]})],
+  side:[h(T.Brand, {key:1, name:'vesta', style:{padding:'2px 8px 0'}}), h(T.SideNav, {key:2, value:'fleet', sections:[{items:[{id:'fleet', label:'Fleet'}, {id:'devices', label:'Devices'}, {id:'alerts', label:'Alerts', badge:1}]}]})],
   sideFooter:h('span', {className:'ts-label', style:{padding:'0 8px'}}, 'v1.8.2'),
   top:h(T.TopBar, {brand:h(T.Breadcrumbs, {items:[{label:'Fleet', href:'#'}, {label:'Overview'}]}), end:h(T.Button, {variant:'primary'}, 'Add device')}),
   aside:h(T.Panel, {title:'Selected'}, 'atlas-desktop')},

@@ -1,9 +1,10 @@
-import { React, cx, reg, TintContext, tintStyle, useTintStyle } from './util.js';
+import { React, cx, reg, TintContext, useTint } from './util.js';
+import { startScene } from './scene.js';
 
 export function Tint({ tint = 'o', theme, as: Tag = 'div', className, style, children, ...rest }) {
   return (
     <TintContext.Provider value={tint}>
-      <Tag className={cx('ts-tint', className)} data-theme={theme} style={{ ...tintStyle(tint), ...style }} {...rest}>{children}</Tag>
+      <Tag className={className} data-tint={tint} data-theme={theme} style={style} {...rest}>{children}</Tag>
     </TintContext.Provider>
   );
 }
@@ -17,7 +18,7 @@ export function TintPicker({ value, defaultValue = 'o', onChange, label = true, 
     <div className={cx('ts-tintpick', className)} role="group" aria-label="Project tint" {...rest}>
       {label ? <span className="ts-label">{label === true ? 'Tint ' + current.toUpperCase() : label}</span> : null}
       {Object.keys(TINT_NAMES).map((t) => (
-        <button key={t} type="button" className="ts-tintpick__opt" style={tintStyle(t)} aria-pressed={t === current} aria-label={'Tint ' + t.toUpperCase() + ', ' + TINT_NAMES[t]}
+        <button key={t} type="button" className="ts-tintpick__opt" data-tint={t} aria-pressed={t === current} aria-label={'Tint ' + t.toUpperCase() + ', ' + TINT_NAMES[t]}
           title={TINT_NAMES[t]} onClick={() => { setInner(t); if (onChange) onChange(t); }}><i /></button>
       ))}
     </div>
@@ -25,7 +26,7 @@ export function TintPicker({ value, defaultValue = 'o', onChange, label = true, 
 }
 
 export function Register({ value = 'stage', as: Tag = 'div', className, children, ...rest }) {
-  return <Tag className={cx(reg(value), className)} {...rest}>{children}</Tag>;
+  return <Tag className={className} data-register={value === 'compact' ? 'compact' : 'stage'} {...rest}>{children}</Tag>;
 }
 
 // The mark: a neutron star's dipole field. Field lines close around the core, the beams leave at the poles of the tilted magnetic axis.
@@ -56,7 +57,7 @@ export function OrbitMotif({ variant = 'belt', orbits, satellites, className, ..
     const o = list[Math.min(list.length, Math.max(1, s.orbit || 1)) - 1];
     const a = (s.angle || 0) * Math.PI / 180, t = ((o[2] === undefined ? g.tilt : o[2]) * Math.PI) / 180;
     const x = o[0] * Math.cos(a), y = o[1] * Math.sin(a);
-    return [g.cx + x * Math.cos(t) - y * Math.sin(t), g.cy + x * Math.sin(t) + y * Math.cos(t)];
+    return [Math.round((g.cx + x * Math.cos(t) - y * Math.sin(t)) * 10) / 10, Math.round((g.cy + x * Math.sin(t) + y * Math.cos(t)) * 10) / 10];
   };
   return (
     <svg className={cx('ts-motif', className)} width={g.w} height={g.h} viewBox={`0 0 ${g.w} ${g.h}`} fill="none" aria-hidden="true" {...rest}>
@@ -64,7 +65,7 @@ export function OrbitMotif({ variant = 'belt', orbits, satellites, className, ..
         <ellipse key={i} className="ts-motif__orbit" cx={g.cx} cy={g.cy} rx={o[0]} ry={o[1]} transform={`rotate(${o[2] === undefined ? g.tilt : o[2]} ${g.cx} ${g.cy})`} />
       ))}
       <circle className="ts-motif__core" cx={g.cx} cy={g.cy} r={g.core} />
-      <circle className="ts-motif__spec" cx={g.cx - g.core * 0.32} cy={g.cy - g.core * 0.32} r={g.core * 0.26} />
+      <circle className="ts-motif__spec" cx={Math.round((g.cx - g.core * 0.32) * 10) / 10} cy={Math.round((g.cy - g.core * 0.32) * 10) / 10} r={Math.round(g.core * 2.6) / 10} />
       {sats.map((s, i) => {
         const p = at(s);
         if (s.tone === 'alert') return <circle key={i} cx={p[0]} cy={p[1]} r="3.5" fill="none" stroke="var(--alert)" strokeWidth="1.5" />;
@@ -75,194 +76,27 @@ export function OrbitMotif({ variant = 'belt', orbits, satellites, className, ..
   );
 }
 
-// Any CSS colour (hex, rgb(), oklch()) to [r, g, b] in 0..1, via a 1px canvas.
-function rgbOf(css) {
-  try {
-    const c = document.createElement('canvas'); c.width = c.height = 1;
-    const x = c.getContext('2d'); x.fillStyle = '#8fc1ff'; x.fillStyle = css; x.fillRect(0, 0, 1, 1);
-    const d = x.getImageData(0, 0, 1, 1).data; return [d[0] / 255, d[1] / 255, d[2] / 255];
-  } catch (e) { return [0.56, 0.76, 1]; }
-}
-const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
-const DUST_VS = 'uniform float uPx; attribute float aS; varying float vA; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vA=clamp(aS*.55,.5,1.); gl_PointSize=max(aS*uPx*10./(-mv.z),1.); gl_Position=projectionMatrix*mv; }';
-const DUST_FS = 'uniform vec3 uC; varying float vA; void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.05,d); gl_FragColor=vec4(uC*a*vA,a*vA); }';
-function dustCloud(T, n, place, px) {
-  const pos = new Float32Array(n * 3), sz = new Float32Array(n);
-  for (let i = 0; i < n; i++) { place(i, pos); sz[i] = Math.random() < 0.035 ? 2.4 + Math.random() * 1.4 : 0.75 + Math.random(); }
-  const geo = new T.BufferGeometry();
-  geo.setAttribute('position', new T.BufferAttribute(pos, 3)); geo.setAttribute('aS', new T.BufferAttribute(sz, 1));
-  const mat = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: DUST_VS, fragmentShader: DUST_FS, uniforms: { uPx: { value: px }, uC: { value: new T.Color() } } });
-  return new T.Points(geo, mat);
-}
-const shell = (r0, r1) => (i, pos) => { const u = Math.random() * 2 - 1, p = Math.random() * Math.PI * 2, rr = r0 + Math.random() * (r1 - r0), s = Math.sqrt(1 - u * u);
-  pos[i * 3] = s * Math.cos(p) * rr; pos[i * 3 + 1] = u * rr; pos[i * 3 + 2] = s * Math.sin(p) * rr; };
-
-const CORE_VS = [
-  'uniform float uT; varying vec3 vN; varying vec3 vV;',
-  'float d(vec3 n){ return .17*sin(2.6*n.x+uT*.5)*sin(2.1*n.y-uT*.37)+.11*sin(3.1*n.z+1.7*n.x-uT*.44)+.06*sin(4.3*n.y+2.2*n.z+uT*.3); }',
-  'vec3 P(vec3 n){ return n*(1.32+d(n)); }',
-  'void main(){ vec3 n=normalize(position);',
-  ' vec3 t=normalize(cross(n,abs(n.y)<.99?vec3(0.,1.,0.):vec3(1.,0.,0.))); vec3 b=cross(n,t); float e=.03;',
-  ' vec3 p0=P(n), p1=P(normalize(n+t*e)), p2=P(normalize(n+b*e));',
-  ' vec4 mv=modelViewMatrix*vec4(p0,1.); vN=normalize(normalMatrix*normalize(cross(p1-p0,p2-p0))); vV=normalize(-mv.xyz);',
-  ' gl_Position=projectionMatrix*mv; }'].join('\n');
-const CORE_FS = [
-  'uniform vec3 uTint; uniform vec3 uRim; varying vec3 vN; varying vec3 vV;',
-  'void main(){ vec3 n=normalize(vN), v=normalize(vV); float f=pow(1.-max(dot(n,v),0.),2.4);',
-  ' vec3 rf=reflect(-v,n);',
-  ' float h1=pow(max(dot(rf,normalize(vec3(.45,.75,.5))),0.),70.);',
-  ' float h2=pow(max(dot(rf,normalize(vec3(-.7,.25,.65))),0.),18.)*.35;',
-  ' float band=smoothstep(.35,.95,sin(rf.y*4.+rf.x*2.5)*.5+.5)*.45+smoothstep(.8,1.,sin(rf.x*7.-rf.z*3.)*.5+.5)*.5;',
-  ' vec3 col=uTint*(.2+band)+uRim*f*.95+vec3(1.)*(h1*1.5+h2);',
-  ' gl_FragColor=vec4(col,clamp(.5+f*.65+h1+h2,0.,1.)); }'].join('\n');
-
-/* Variant "core": glass core, tilted dust disc with a sparse halo, three hairline orbits. */
-function buildCore(T, g, pr, light) {
-  const coreMat = new T.ShaderMaterial({ transparent: true, vertexShader: CORE_VS, fragmentShader: CORE_FS, uniforms: { uT: { value: 0 }, uTint: { value: new T.Color() }, uRim: { value: new T.Color() } } });
-  const core = new T.Mesh(new T.IcosahedronGeometry(1, 40), coreMat); core.renderOrder = 2; g.add(core);
-  const rings = [[2.35, 1.25, 0.35, 0.55, 0.1], [2.9, 0.5, -0.9, 0.32, -0.07], [3.7, 1.42, 0.18, 0.2, 0.04]].map((d) => {
-    const pts = []; for (let i = 0; i < 256; i++) { const a = (i / 256) * Math.PI * 2; pts.push(new T.Vector3(Math.cos(a) * d[0], 0, Math.sin(a) * d[0])); }
-    const l = new T.LineLoop(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: 0xd3deee, transparent: true, opacity: d[3] }));
-    l.rotation.set(d[1], 0, d[2]); l.userData.v = d[4]; g.add(l); return l;
-  });
-  const N = light ? 3000 : 7600, disc = Math.round(N * 0.88), halo = shell(2.4, 5.8);
-  const dust = dustCloud(T, N, (i, pos) => {
-    if (i >= disc) return halo(i, pos);
-    const rad = 1.9 + Math.pow(Math.random(), 1.5) * 3.6, a = Math.random() * Math.PI * 2;
-    pos[i * 3] = Math.cos(a) * rad; pos[i * 3 + 1] = gauss() * (0.06 + rad * 0.035); pos[i * 3 + 2] = Math.sin(a) * rad;
-  }, pr * 1.45);
-  dust.rotation.set(0.32, 0, 0.28); g.add(dust);
-  return {
-    update(t) { coreMat.uniforms.uT.value = t; core.rotation.y = t * 0.12; dust.rotation.y = t * 0.035; rings.forEach((l) => { l.rotation.y = t * l.userData.v; }); },
-    tint(col, white, navy) { coreMat.uniforms.uRim.value.copy(col).lerp(white, 0.42); coreMat.uniforms.uTint.value.copy(col).lerp(navy, 0.72); dust.material.uniforms.uC.value.copy(col).lerp(white, 0.7); },
-    scale(k) { dust.material.uniforms.uPx.value = pr * 1.45 * k; },
-    dispose() { core.geometry.dispose(); coreMat.dispose(); dust.geometry.dispose(); dust.material.dispose(); rings.forEach((l) => { l.geometry.dispose(); l.material.dispose(); }); },
-  };
-}
-
-const STAR_VS = 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }';
-const STAR_FS = 'uniform vec3 uC; uniform float uP; varying vec3 vN; varying vec3 vV; void main(){ float f=max(dot(normalize(vN),normalize(vV)),0.); vec3 col=mix(uC,vec3(1.),.12+.62*f*f)*(.92+.5*uP); gl_FragColor=vec4(col,1.); }';
-const BEAM_VS = 'varying vec3 vN; varying vec3 vV; varying float vT; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); vT=uv.y; gl_Position=projectionMatrix*mv; }';
-const BEAM_FS = 'uniform vec3 uC; uniform float uP; varying vec3 vN; varying vec3 vV; varying float vT; void main(){ float through=pow(abs(dot(normalize(vN),normalize(vV))),1.6); float along=pow(1.-vT,1.7); gl_FragColor=vec4(uC,through*along*(.34+.5*uP)); }';
-const JET_VS = [
-  'uniform float uT,uPx; attribute float aT,aA,aR,aSide,aS; varying float vA;',
-  'void main(){ float t=fract(aT+uT*.16); float y=.5+t*4.1; float rad=(.05+.5*t)*aR;',
-  ' vec4 mv=modelViewMatrix*vec4(cos(aA)*rad,aSide*y,sin(aA)*rad,1.); vA=(1.-t)*(1.-t);',
-  ' gl_PointSize=max(aS*uPx*10./(-mv.z),1.); gl_Position=projectionMatrix*mv; }'].join('\n');
-const JET_FS = 'uniform vec3 uC; varying float vA; void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.05,d)*vA; gl_FragColor=vec4(uC*a,a); }';
-
-/* Variant "pulsar": the logo in three dimensions. A dense star spins about its rotation axis; the magnetic axis is inclined to it,
-   so the dipole field lines and the two beams sweep round like a lighthouse, and the star flares when a beam passes the viewer. */
-function buildPulsar(T, g, pr, light) {
-  const made = [];
-  const keep = (o) => { made.push(o); return o; };
-  const frame = new T.Group(); frame.rotation.set(0.44, 0, -0.16); g.add(frame);   // rotation axis, leaning towards the viewer
-  const spin = new T.Group(); frame.add(spin);
-  const mag = new T.Group(); mag.rotation.z = (35 * Math.PI) / 180; spin.add(mag);  // magnetic axis = local y
-
-  const starMat = keep(new T.ShaderMaterial({ vertexShader: STAR_VS, fragmentShader: STAR_FS, uniforms: { uC: { value: new T.Color() }, uP: { value: 0 } } }));
-  mag.add(new T.Mesh(keep(new T.SphereGeometry(0.42, 40, 28)), starMat));
-
-  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
-  const cx2 = cv.getContext('2d'), gr = cx2.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gr.addColorStop(0, 'rgba(255,255,255,.9)'); gr.addColorStop(0.25, 'rgba(255,255,255,.3)'); gr.addColorStop(0.6, 'rgba(255,255,255,.06)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-  cx2.fillStyle = gr; cx2.fillRect(0, 0, 128, 128);
-  const glowMat = keep(new T.SpriteMaterial({ map: keep(new T.CanvasTexture(cv)), blending: T.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false }));
-  const glow = new T.Sprite(glowMat); g.add(glow);
-
-  const lineMats = [0.5, 0.34, 0.2].map((op) => keep(new T.LineBasicMaterial({ transparent: true, opacity: op })));
-  [1.45, 2.3, 3.3].forEach((L, li) => {
-    for (let k = 0; k < 8; k++) {
-      const phi = (k / 8) * Math.PI * 2 + li * 0.2, pts = [];
-      for (let i = 0; i <= 72; i++) { const th = (i / 72) * Math.PI, r = L * Math.sin(th) * Math.sin(th), rho = r * Math.sin(th); pts.push(new T.Vector3(rho * Math.cos(phi), r * Math.cos(th), rho * Math.sin(phi))); }
-      mag.add(new T.Line(keep(new T.BufferGeometry().setFromPoints(pts)), lineMats[li]));
-    }
-  });
-
-  const beamGeo = keep(new T.CylinderGeometry(0.58, 0.06, 4.2, 40, 1, true)); beamGeo.translate(0, 2.6, 0);
-  const beams = [1, -1].map((side) => {
-    const m = keep(new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, vertexShader: BEAM_VS, fragmentShader: BEAM_FS, uniforms: { uC: { value: new T.Color() }, uP: { value: 0 } } }));
-    const b = new T.Mesh(beamGeo, m); if (side < 0) b.rotation.z = Math.PI; mag.add(b); return m;
-  });
-
-  const N = light ? 700 : 1800, jet = keep(new T.BufferGeometry());
-  const P = new Float32Array(N * 3), aT = new Float32Array(N), aA = new Float32Array(N), aR = new Float32Array(N), aSide = new Float32Array(N), aS = new Float32Array(N);
-  for (let i = 0; i < N; i++) { aT[i] = Math.random(); aA[i] = Math.random() * Math.PI * 2; aR[i] = Math.sqrt(Math.random()); aSide[i] = i % 2 ? 1 : -1; aS[i] = 0.6 + Math.random() * 1.1; }
-  jet.setAttribute('position', new T.BufferAttribute(P, 3)); jet.setAttribute('aT', new T.BufferAttribute(aT, 1)); jet.setAttribute('aA', new T.BufferAttribute(aA, 1));
-  jet.setAttribute('aR', new T.BufferAttribute(aR, 1)); jet.setAttribute('aSide', new T.BufferAttribute(aSide, 1)); jet.setAttribute('aS', new T.BufferAttribute(aS, 1));
-  const jetMat = keep(new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: JET_VS, fragmentShader: JET_FS, uniforms: { uT: { value: 0 }, uPx: { value: pr * 1.3 }, uC: { value: new T.Color() } } }));
-  const jets = new T.Points(jet, jetMat); jets.frustumCulled = false; mag.add(jets);
-
-  const halo = dustCloud(T, light ? 900 : 2200, shell(2.2, 6.4), pr * 1.3); g.add(halo);
-  const axis = new T.Vector3(), eye = new T.Vector3(), q = new T.Quaternion();
-  return {
-    update(t, cam) {
-      spin.rotation.y = t * 0.15625;   // one turn in about 40 s halo.rotation.y = t * 0.02; jetMat.uniforms.uT.value = t;
-      mag.getWorldQuaternion(q); axis.set(0, 1, 0).applyQuaternion(q);
-      mag.getWorldPosition(eye); eye.subVectors(cam.position, eye).normalize();
-      const d = axis.dot(eye), up = Math.pow(Math.max(0, (d - 0.5) / 0.5), 2), dn = Math.pow(Math.max(0, (-d - 0.5) / 0.5), 2), p = Math.max(up, dn);
-      beams[0].uniforms.uP.value = up; beams[1].uniforms.uP.value = dn; starMat.uniforms.uP.value = p;
-      const s = 2.3 + p * 2.6; glow.scale.set(s, s, 1); glowMat.opacity = 0.5 + p * 0.5;
-    },
-    tint(col, white) {
-      starMat.uniforms.uC.value.copy(col).lerp(white, 0.3); glowMat.color.copy(col).lerp(white, 0.35);
-      lineMats.forEach((m) => m.color.copy(col).lerp(white, 0.45));
-      beams.forEach((m) => m.uniforms.uC.value.copy(col).lerp(white, 0.3)); jetMat.uniforms.uC.value.copy(col).lerp(white, 0.55);
-      halo.material.uniforms.uC.value.copy(col).lerp(white, 0.75);
-    },
-    scale(k) { jetMat.uniforms.uPx.value = pr * 1.3 * k; halo.material.uniforms.uPx.value = pr * 1.3 * k; },
-    dispose() { made.forEach((o) => o.dispose()); halo.geometry.dispose(); halo.material.dispose(); },
-  };
-}
-
-/* The live scene of the brand, in two variants: "core" (glass core, dust disc, orbits) and "pulsar" (the logo in three dimensions).
-   Needs window.THREE (r158, classic build) on the page; without it, or without WebGL, a static SVG stands in. */
-export function Scene({ variant = 'core', tint, focus = 0.5, density = 'full', paused = false, className, style, children, ...rest }) {
+/* The live scene of the brand, in two variants: "pulsar" (the logo in three dimensions, the default) and "core" (glass core, dust disc,
+   orbits). Needs window.THREE (r158, classic build) on the page; without it, or without WebGL, a static SVG stands in.
+   Pages without React run the same scene through standalone/scene.js. */
+export function Scene({ variant = 'pulsar', tint, focus = 0.5, density = 'full', paused = false, className, style, children, ...rest }) {
   const box = React.useRef(null), canvas = React.useRef(null), api = React.useRef(null);
   const [live, setLive] = React.useState(true);
-  const tStyle = useTintStyle(tint);
+  const t = useTint(tint);
 
   React.useEffect(() => {
-    const T = window.THREE, el = box.current, cv = canvas.current;
-    if (!T || !el || !cv) { setLive(false); return undefined; }
-    let r;
-    try { r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { setLive(false); return undefined; }
-    const pr = Math.min(window.devicePixelRatio || 1, 1.5);
-    r.setPixelRatio(pr);
-    const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
-    cam.position.set(0, 0, 10);
-    const g = new T.Group(); scene.add(g);
-    const impl = (variant === 'pulsar' ? buildPulsar : buildCore)(T, g, pr, density === 'light');
-    const white = new T.Color('#ffffff'), navy = new T.Color('#0a1120');
-    const retint = () => { const c = rgbOf(getComputedStyle(el).getPropertyValue('--accent').trim() || '#8fc1ff'); impl.tint(new T.Color(c[0], c[1], c[2]), white, navy); };
-    const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const state = { raf: 0, seen: true, paused: false, focus: 0.5, t0: performance.now() };
-    const draw = () => { g.updateMatrixWorld(true); impl.update((performance.now() - state.t0) / 1000, cam); r.render(scene, cam); };
-    const loop = () => { state.raf = 0; draw(); if (!still && state.seen && !state.paused && !document.hidden) state.raf = requestAnimationFrame(loop); };
-    const kick = () => { if (!state.raf) state.raf = requestAnimationFrame(loop); };
-    const fit = () => {
-      const w = el.clientWidth || 1, h = el.clientHeight || 1;
-      r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-      g.position.x = (state.focus - 0.5) * 2 * 10 * Math.tan((15 * Math.PI) / 180) * (w / h);
-      impl.scale(Math.max(0.6, Math.min(1.4, h / 440))); kick();
-    };
-    api.current = { retint: () => { retint(); kick(); }, state, fit };
-    retint(); fit();
-    const ro = window.ResizeObserver ? new ResizeObserver(fit) : null; if (ro) ro.observe(el);
-    const io = window.IntersectionObserver ? new IntersectionObserver((e) => { state.seen = e[0].isIntersecting; if (state.seen) kick(); }) : null; if (io) io.observe(el);
-    const vis = () => kick(); document.addEventListener('visibilitychange', vis);
-    return () => {
-      cancelAnimationFrame(state.raf); if (ro) ro.disconnect(); if (io) io.disconnect(); document.removeEventListener('visibilitychange', vis);
-      api.current = null; impl.dispose(); r.dispose();
-    };
+    const ctl = startScene(box.current, canvas.current, { variant, density, focus, paused });
+    if (!ctl) { setLive(false); return undefined; }
+    api.current = ctl;
+    return () => { api.current = null; ctl.destroy(); };
   }, [density, variant]);
 
-  React.useEffect(() => { if (api.current) api.current.retint(); }, [tint, tStyle && tStyle['--accent'], variant]);
-  React.useEffect(() => { if (api.current) { api.current.state.focus = focus; api.current.state.paused = paused; api.current.fit(); } }, [focus, paused, variant]);
+  React.useEffect(() => { if (api.current) api.current.retint(); }, [t, variant]);
+  React.useEffect(() => { if (api.current) api.current.set({ focus, paused }); }, [focus, paused, variant]);
 
   return (
-    <div ref={box} className={cx('ts-scene', className)} data-theme="dark" style={{ ...tStyle, ...style }} aria-hidden="true" {...rest}>
-      {live ? <canvas ref={canvas} key={variant} /> : <div className="ts-scene__fallback">{variant === 'pulsar' ? <Glyph size={160} form="full" /> : <OrbitMotif variant="cross" />}</div>}
+    <div ref={box} className={cx('ts-scene', className)} data-theme="dark" data-tint={t} style={style} aria-hidden="true" {...rest}>
+      {live ? <canvas ref={canvas} key={variant} /> : <div className="ts-scene__fallback">{variant === 'core' ? <OrbitMotif variant="cross" /> : <Glyph size={160} form="full" />}</div>}
       {children}
     </div>
   );

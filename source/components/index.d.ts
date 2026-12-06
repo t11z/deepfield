@@ -1,3 +1,4 @@
+// MIT License, (c) 2026 Thomas Sprock. The name, the mark and the wordmark are not licensed.
 import type * as React from 'react';
 
 /** Stufe der Spektralreihe: o Blue, b Ice, a Silver, g Gold, k Amber, m Red. */
@@ -21,7 +22,8 @@ export declare function Brand(props: BrandProps): React.ReactElement;
 export interface OrbitSatellite { orbit?: 1 | 2 | 3; angle?: number; tone?: 'accent' | 'counter' | 'ok' | 'alert' }
 export interface OrbitMotifProps extends React.SVGAttributes<SVGSVGElement> { variant?: 'belt' | 'cross'; orbits?: 1 | 2 | 3; satellites?: OrbitSatellite[] }
 export declare function OrbitMotif(props: OrbitMotifProps): React.ReactElement;
-export interface SceneProps extends Div { variant?: 'core' | 'pulsar'; tint?: TintKey; focus?: number; density?: 'full' | 'light'; paused?: boolean }
+/** The live scene. `variant` defaults to 'pulsar'. Pages without React use standalone/scene.js (window.TSprockScene). */
+export interface SceneProps extends Div { variant?: 'pulsar' | 'core'; tint?: TintKey; focus?: number; density?: 'full' | 'light'; paused?: boolean }
 /** Braucht window.THREE (three.js r158, klassisches Build); sonst erscheint ein statisches SVG (OrbitMotif oder Glyph). */
 export declare function Scene(props: SceneProps): React.ReactElement;
 
@@ -143,4 +145,7 @@ export declare function Slide(props: SlideProps): React.ReactElement;
 export interface BigNumberProps extends Div { value: React.ReactNode; unit?: React.ReactNode; caption?: React.ReactNode }
 export declare function BigNumber(props: BigNumberProps): React.ReactElement;
 
-declare global { interface Window { TSprock: typeof import('./index') } }
+/** standalone/scene.js: the scene without React. Starts every `.ts-scene[data-scene]`; the element's data-scene, data-focus, data-density and data-paused attributes steer it. */
+export interface TSprockSceneApi { version: string; mount(el: Element): boolean; unmount(el: Element): void; mountAll(root?: ParentNode): number; retint(): void }
+
+declare global { interface Window { TSprock: typeof import('./index'); TSprockScene?: TSprockSceneApi } }

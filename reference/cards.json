@@ -75,7 +75,7 @@
     "name": "Compact",
     "kind": "pages",
     "group": "Schauseiten",
-    "subtitle": "Compact-Register aus Komponenten: Admin-UI für kenny in Tönung K, Zeilen wählbar",
+    "subtitle": "Compact-Register aus Komponenten: Admin-UI für vesta in Tönung K, Zeilen wählbar",
     "width": 1200,
     "height": 700
   },
@@ -310,6 +310,14 @@
     "subtitle": "",
     "width": null,
     "height": 384
+  },
+  {
+    "name": "SceneStandalone",
+    "kind": "components",
+    "group": "Marke",
+    "subtitle": "Die Szene ohne React: three.js, ein Skript, Daten-Attribute. Die Tönung schaltet ein Attribut",
+    "width": null,
+    "height": 422
   },
   {
     "name": "SegmentedControl",

@@ -1,4 +1,5 @@
 /* @ds-bundle: {"format":4,"namespace":"TSprock","components":[{"name":"Tint"},{"name":"TintPicker"},{"name":"Register"},{"name":"Glyph"},{"name":"Brand"},{"name":"OrbitMotif"},{"name":"Scene"},{"name":"Button"},{"name":"IconButton"},{"name":"Link"},{"name":"SegmentedControl"},{"name":"Field"},{"name":"Input"},{"name":"Textarea"},{"name":"Select"},{"name":"Checkbox"},{"name":"Radio"},{"name":"RadioGroup"},{"name":"Switch"},{"name":"StatusDot"},{"name":"Chip"},{"name":"Kbd"},{"name":"Avatar"},{"name":"Callout"},{"name":"Toast"},{"name":"Progress"},{"name":"RingGauge"},{"name":"Spinner"},{"name":"EmptyState"},{"name":"Tooltip"},{"name":"Table"},{"name":"Stat"},{"name":"StatGroup"},{"name":"KeyValue"},{"name":"Sparkline"},{"name":"CodeBlock"},{"name":"InlineCode"},{"name":"Panel"},{"name":"Shell"},{"name":"Modal"},{"name":"Tabs"},{"name":"Disclosure"},{"name":"TopBar"},{"name":"SideNav"},{"name":"Breadcrumbs"},{"name":"Pagination"},{"name":"Toc"},{"name":"PrevNext"},{"name":"Kicker"},{"name":"Hero"},{"name":"FeatureCard"},{"name":"ProjectCard"},{"name":"Footer"},{"name":"Prose"},{"name":"Slide"},{"name":"BigNumber"}]} */
+/* Thomas Sprock design system, components. MIT License, (c) 2026 Thomas Sprock. The name, the mark and the wordmark are not licensed. */
 (() => {
   var __defProp = Object.defineProperty;
   var __export = (target, all) => {
@@ -23,69 +24,12 @@
   var reg = (size) => size === "compact" ? "ts-compact" : size === "stage" ? "ts-stage" : "";
   var TINTS = ["o", "b", "a", "g", "k", "m"];
   var TintContext = React.createContext(null);
-  function tintStyle(tint) {
-    if (!tint || TINTS.indexOf(tint) < 0) return void 0;
-    return { "--accent": "var(--tint-" + tint + ")", "--counter": "gkm".indexOf(tint) >= 0 ? "var(--tint-o)" : "var(--tint-k)" };
-  }
-  function useTintStyle(own) {
-    const inherited = React.useContext(TintContext);
-    return tintStyle(own || inherited);
+  function useTint(own) {
+    const inherited = React.useContext(TintContext), t = own || inherited;
+    return TINTS.indexOf(t) >= 0 ? t : void 0;
   }
 
-  // ../ds/project/components/src/brand.jsx
-  function Tint({ tint = "o", theme, as: Tag = "div", className, style, children, ...rest }) {
-    return /* @__PURE__ */ React.createElement(TintContext.Provider, { value: tint }, /* @__PURE__ */ React.createElement(Tag, { className: cx("ts-tint", className), "data-theme": theme, style: { ...tintStyle(tint), ...style }, ...rest }, children));
-  }
-  var TINT_NAMES = { o: "Blue", b: "Ice", a: "Silver", g: "Gold", k: "Amber", m: "Red" };
-  function TintPicker({ value, defaultValue = "o", onChange, label = true, className, ...rest }) {
-    const [inner, setInner] = React.useState(defaultValue);
-    const current = value !== void 0 ? value : inner;
-    return /* @__PURE__ */ React.createElement("div", { className: cx("ts-tintpick", className), role: "group", "aria-label": "Project tint", ...rest }, label ? /* @__PURE__ */ React.createElement("span", { className: "ts-label" }, label === true ? "Tint " + current.toUpperCase() : label) : null, Object.keys(TINT_NAMES).map((t) => /* @__PURE__ */ React.createElement(
-      "button",
-      {
-        key: t,
-        type: "button",
-        className: "ts-tintpick__opt",
-        style: tintStyle(t),
-        "aria-pressed": t === current,
-        "aria-label": "Tint " + t.toUpperCase() + ", " + TINT_NAMES[t],
-        title: TINT_NAMES[t],
-        onClick: () => {
-          setInner(t);
-          if (onChange) onChange(t);
-        }
-      },
-      /* @__PURE__ */ React.createElement("i", null)
-    )));
-  }
-  function Register({ value = "stage", as: Tag = "div", className, children, ...rest }) {
-    return /* @__PURE__ */ React.createElement(Tag, { className: cx(reg(value), className), ...rest }, children);
-  }
-  var MARK_FULL = { "loops": "M32 32L32.0 31.9L31.9 31.7L31.8 31.3L31.8 30.7L31.8 30.1L31.9 29.2L32.2 28.3L32.5 27.4L33.1 26.4L33.8 25.4L34.6 24.4L35.6 23.6L36.7 22.9L37.9 22.3L39.1 21.9L40.4 21.8L41.7 21.8L42.9 22.1L44.0 22.5L45.0 23.2L45.8 24.0L46.4 25.0L46.8 26.1L46.9 27.2L46.8 28.4L46.5 29.5L46.0 30.6L45.2 31.7L44.3 32.6L43.2 33.3L42.1 33.9L40.8 34.4L39.6 34.6L38.3 34.7L37.1 34.6L36.0 34.4L35.0 34.1L34.1 33.8L33.4 33.3L32.9 32.9L32.4 32.6L32.2 32.3L32.0 32.1ZM32 32L32.0 31.9L31.8 31.7L31.6 31.4L31.1 31.1L30.6 30.7L29.9 30.2L29.0 29.9L28.0 29.6L26.9 29.4L25.7 29.3L24.4 29.4L23.2 29.6L21.9 30.1L20.8 30.7L19.7 31.4L18.8 32.3L18.0 33.4L17.5 34.5L17.2 35.6L17.1 36.8L17.2 37.9L17.6 39.0L18.2 40.0L19.0 40.8L20.0 41.5L21.1 41.9L22.3 42.2L23.6 42.2L24.9 42.1L26.1 41.7L27.3 41.1L28.4 40.4L29.4 39.6L30.2 38.6L30.9 37.6L31.5 36.6L31.8 35.7L32.1 34.8L32.2 33.9L32.2 33.3L32.2 32.7L32.1 32.3L32.0 32.1ZM32 32L31.9 31.9L31.8 31.5L31.7 30.8L31.6 29.8L31.7 28.6L31.9 27.2L32.3 25.6L33.0 23.9L33.9 22.1L35.1 20.4L36.6 18.8L38.3 17.3L40.2 16.0L42.3 15.1L44.5 14.4L46.7 14.1L48.9 14.2L51.0 14.6L53.0 15.4L54.7 16.6L56.1 18.0L57.2 19.7L57.8 21.6L58.1 23.6L58.0 25.7L57.4 27.7L56.5 29.6L55.2 31.4L53.5 33.0L51.7 34.3L49.6 35.4L47.5 36.1L45.2 36.6L43.0 36.7L40.9 36.6L39.0 36.2L37.2 35.7L35.7 35.1L34.5 34.4L33.5 33.6L32.8 33.0L32.3 32.5L32.1 32.1ZM32 32L31.9 31.9L31.7 31.5L31.2 31.0L30.5 30.4L29.5 29.6L28.3 28.9L26.8 28.3L25.0 27.8L23.1 27.4L21.0 27.3L18.8 27.4L16.5 27.9L14.4 28.6L12.3 29.7L10.5 31.0L8.8 32.6L7.5 34.4L6.6 36.3L6.0 38.3L5.9 40.4L6.2 42.4L6.8 44.3L7.9 46.0L9.3 47.4L11.0 48.6L13.0 49.4L15.1 49.8L17.3 49.9L19.5 49.6L21.7 48.9L23.8 48.0L25.7 46.7L27.4 45.2L28.9 43.6L30.1 41.9L31.0 40.1L31.7 38.4L32.1 36.8L32.3 35.4L32.4 34.2L32.3 33.2L32.2 32.5L32.1 32.1Z", "sw": 2.2, "beams": "M27.7 24.7L16.4 5.2A31 31 0 0 1 20.5 3.2L28.8 24.1A8.5 8.5 0 0 0 27.7 24.7ZM36.3 39.3L47.6 58.8A31 31 0 0 1 43.5 60.8L35.2 39.9A8.5 8.5 0 0 0 36.3 39.3Z", "core": 5 };
-  var MARK_SMALL = { "loops": "M32 32L32.0 31.9L31.8 31.5L31.7 30.9L31.7 30.0L31.7 28.8L31.9 27.5L32.3 26.0L32.9 24.5L33.8 22.8L34.9 21.2L36.2 19.7L37.8 18.3L39.6 17.2L41.6 16.3L43.6 15.7L45.7 15.4L47.7 15.5L49.7 15.9L51.5 16.6L53.1 17.7L54.4 19.0L55.4 20.6L56.0 22.3L56.3 24.2L56.1 26.1L55.6 28.0L54.7 29.8L53.5 31.5L52.0 32.9L50.3 34.2L48.4 35.1L46.4 35.8L44.3 36.2L42.3 36.4L40.3 36.3L38.5 35.9L36.9 35.5L35.5 34.9L34.3 34.2L33.4 33.5L32.7 32.9L32.3 32.4L32.1 32.1ZM32 32L31.9 31.9L31.7 31.6L31.3 31.1L30.6 30.5L29.7 29.8L28.5 29.1L27.1 28.5L25.5 28.1L23.7 27.7L21.7 27.6L19.7 27.8L17.6 28.2L15.6 28.9L13.7 29.8L12.0 31.1L10.5 32.5L9.3 34.2L8.4 36.0L7.9 37.9L7.7 39.8L8.0 41.7L8.6 43.4L9.6 45.0L10.9 46.3L12.5 47.4L14.3 48.1L16.3 48.5L18.3 48.6L20.4 48.3L22.4 47.7L24.4 46.8L26.2 45.7L27.8 44.3L29.1 42.8L30.2 41.2L31.1 39.5L31.7 38.0L32.1 36.5L32.3 35.2L32.3 34.0L32.3 33.1L32.2 32.5L32.0 32.1Z", "sw": 4.2, "beams": "M27.2 25.0L14.7 6.3A31 31 0 0 1 22.4 2.5L29.4 23.9A8.5 8.5 0 0 0 27.2 25.0ZM36.8 39.0L49.3 57.7A31 31 0 0 1 41.6 61.5L34.6 40.1A8.5 8.5 0 0 0 36.8 39.0Z", "core": 7 };
-  function Glyph({ size = 20, form = "auto", title, className, ...rest }) {
-    const m = form === "small" || form !== "full" && size < 24 ? MARK_SMALL : MARK_FULL;
-    return /* @__PURE__ */ React.createElement("svg", { className: cx("ts-glyph", className), width: size, height: size, viewBox: "0 0 64 64", fill: "currentColor", role: title ? "img" : void 0, "aria-label": title, "aria-hidden": title ? void 0 : true, ...rest }, /* @__PURE__ */ React.createElement("path", { d: m.loops, fill: "none", stroke: "currentColor", strokeWidth: m.sw, strokeLinejoin: "round" }), /* @__PURE__ */ React.createElement("path", { d: m.beams }), /* @__PURE__ */ React.createElement("circle", { cx: "32", cy: "32", r: m.core }));
-  }
-  var BELT = { w: 320, h: 120, cx: 160, cy: 60, core: 13, tilt: -10, orbits: [[54, 14], [100, 26], [150, 40]] };
-  var CROSS = { w: 240, h: 200, cx: 120, cy: 100, core: 30, tilt: 0, orbits: [[104, 36, -22], [66, 88, 18]] };
-  function OrbitMotif({ variant = "belt", orbits, satellites, className, ...rest }) {
-    const g = variant === "cross" ? CROSS : BELT;
-    const list = g.orbits.slice(0, orbits || g.orbits.length);
-    const sats = satellites || (variant === "cross" ? [{ orbit: 1, angle: 160, tone: "counter" }, { orbit: 2, angle: -60 }] : [{ orbit: 1, angle: 200 }, { orbit: 2, angle: -40 }, { orbit: 3, angle: 150, tone: "counter" }]);
-    const at = (s) => {
-      const o = list[Math.min(list.length, Math.max(1, s.orbit || 1)) - 1];
-      const a = (s.angle || 0) * Math.PI / 180, t = (o[2] === void 0 ? g.tilt : o[2]) * Math.PI / 180;
-      const x = o[0] * Math.cos(a), y = o[1] * Math.sin(a);
-      return [g.cx + x * Math.cos(t) - y * Math.sin(t), g.cy + x * Math.sin(t) + y * Math.cos(t)];
-    };
-    return /* @__PURE__ */ React.createElement("svg", { className: cx("ts-motif", className), width: g.w, height: g.h, viewBox: `0 0 ${g.w} ${g.h}`, fill: "none", "aria-hidden": "true", ...rest }, list.map((o, i) => /* @__PURE__ */ React.createElement("ellipse", { key: i, className: "ts-motif__orbit", cx: g.cx, cy: g.cy, rx: o[0], ry: o[1], transform: `rotate(${o[2] === void 0 ? g.tilt : o[2]} ${g.cx} ${g.cy})` })), /* @__PURE__ */ React.createElement("circle", { className: "ts-motif__core", cx: g.cx, cy: g.cy, r: g.core }), /* @__PURE__ */ React.createElement("circle", { className: "ts-motif__spec", cx: g.cx - g.core * 0.32, cy: g.cy - g.core * 0.32, r: g.core * 0.26 }), sats.map((s, i) => {
-      const p = at(s);
-      if (s.tone === "alert") return /* @__PURE__ */ React.createElement("circle", { key: i, cx: p[0], cy: p[1], r: "3.5", fill: "none", stroke: "var(--alert)", strokeWidth: "1.5" });
-      if (s.tone === "ok") return /* @__PURE__ */ React.createElement("circle", { key: i, cx: p[0], cy: p[1], r: "3.5", fill: "var(--ok)" });
-      return /* @__PURE__ */ React.createElement("circle", { key: i, className: cx("ts-motif__sat", s.tone === "counter" && "ts-motif__sat--counter"), cx: p[0], cy: p[1], r: "3" });
-    }));
-  }
+  // ../ds/project/components/src/scene.js
   function rgbOf(css) {
     try {
       const c = document.createElement("canvas");
@@ -281,6 +225,8 @@
     return {
       update(t, cam) {
         spin.rotation.y = t * 0.15625;
+        halo.rotation.y = t * 0.02;
+        jetMat.uniforms.uT.value = t;
         mag.getWorldQuaternion(q);
         axis.set(0, 1, 0).applyQuaternion(q);
         mag.getWorldPosition(eye);
@@ -312,95 +258,161 @@
       }
     };
   }
-  function Scene({ variant = "core", tint, focus = 0.5, density = "full", paused = false, className, style, children, ...rest }) {
-    const box = React.useRef(null), canvas = React.useRef(null), api = React.useRef(null);
-    const [live, setLive] = React.useState(true);
-    const tStyle = useTintStyle(tint);
-    React.useEffect(() => {
-      const T = window.THREE, el = box.current, cv = canvas.current;
-      if (!T || !el || !cv) {
-        setLive(false);
-        return void 0;
-      }
-      let r;
-      try {
-        r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
-      } catch (e) {
-        setLive(false);
-        return void 0;
-      }
-      const pr = Math.min(window.devicePixelRatio || 1, 1.5);
-      r.setPixelRatio(pr);
-      const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
-      cam.position.set(0, 0, 10);
-      const g = new T.Group();
-      scene.add(g);
-      const impl = (variant === "pulsar" ? buildPulsar : buildCore)(T, g, pr, density === "light");
-      const white = new T.Color("#ffffff"), navy = new T.Color("#0a1120");
-      const retint = () => {
-        const c = rgbOf(getComputedStyle(el).getPropertyValue("--accent").trim() || "#8fc1ff");
-        impl.tint(new T.Color(c[0], c[1], c[2]), white, navy);
-      };
-      const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const state = { raf: 0, seen: true, paused: false, focus: 0.5, t0: performance.now() };
-      const draw = () => {
-        g.updateMatrixWorld(true);
-        impl.update((performance.now() - state.t0) / 1e3, cam);
-        r.render(scene, cam);
-      };
-      const loop = () => {
-        state.raf = 0;
-        draw();
-        if (!still && state.seen && !state.paused && !document.hidden) state.raf = requestAnimationFrame(loop);
-      };
-      const kick = () => {
-        if (!state.raf) state.raf = requestAnimationFrame(loop);
-      };
-      const fit = () => {
-        const w = el.clientWidth || 1, h = el.clientHeight || 1;
-        r.setSize(w, h, false);
-        cam.aspect = w / h;
-        cam.updateProjectionMatrix();
-        g.position.x = (state.focus - 0.5) * 2 * 10 * Math.tan(15 * Math.PI / 180) * (w / h);
-        impl.scale(Math.max(0.6, Math.min(1.4, h / 440)));
-        kick();
-      };
-      api.current = { retint: () => {
-        retint();
-        kick();
-      }, state, fit };
-      retint();
-      fit();
-      const ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
-      if (ro) ro.observe(el);
-      const io = window.IntersectionObserver ? new IntersectionObserver((e) => {
-        state.seen = e[0].isIntersecting;
-        if (state.seen) kick();
-      }) : null;
-      if (io) io.observe(el);
-      const vis = () => kick();
-      document.addEventListener("visibilitychange", vis);
-      return () => {
+  function startScene(el, canvas, opts) {
+    const T = window.THREE, o = opts || {};
+    if (!T || !el || !canvas) return null;
+    let r;
+    try {
+      r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    } catch (e) {
+      return null;
+    }
+    const pr = Math.min(window.devicePixelRatio || 1, 1.5);
+    r.setPixelRatio(pr);
+    const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 100);
+    cam.position.set(0, 0, 10);
+    const g = new T.Group();
+    scene.add(g);
+    const impl = (o.variant === "core" ? buildCore : buildPulsar)(T, g, pr, o.density === "light");
+    const white = new T.Color("#ffffff"), navy = new T.Color("#0a1120");
+    const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const state = { raf: 0, seen: true, paused: !!o.paused, focus: typeof o.focus === "number" ? o.focus : 0.5, t0: performance.now(), dead: false };
+    const draw = () => {
+      g.updateMatrixWorld(true);
+      impl.update((performance.now() - state.t0) / 1e3, cam);
+      r.render(scene, cam);
+    };
+    const loop = () => {
+      state.raf = 0;
+      if (state.dead) return;
+      draw();
+      if (!still && state.seen && !state.paused && !document.hidden) state.raf = requestAnimationFrame(loop);
+    };
+    const kick = () => {
+      if (!state.raf && !state.dead) state.raf = requestAnimationFrame(loop);
+    };
+    const retint = () => {
+      const c = rgbOf(getComputedStyle(el).getPropertyValue("--accent").trim() || "#8fc1ff");
+      impl.tint(new T.Color(c[0], c[1], c[2]), white, navy);
+      kick();
+    };
+    const fit = () => {
+      const w = el.clientWidth || 1, h = el.clientHeight || 1;
+      r.setSize(w, h, false);
+      cam.aspect = w / h;
+      cam.updateProjectionMatrix();
+      g.position.x = (state.focus - 0.5) * 2 * 10 * Math.tan(15 * Math.PI / 180) * (w / h);
+      impl.scale(Math.max(0.6, Math.min(1.4, h / 440)));
+      kick();
+    };
+    retint();
+    fit();
+    const ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
+    if (ro) ro.observe(el);
+    const io = window.IntersectionObserver ? new IntersectionObserver((e) => {
+      state.seen = e[0].isIntersecting;
+      if (state.seen) kick();
+    }) : null;
+    if (io) io.observe(el);
+    const vis = () => kick();
+    document.addEventListener("visibilitychange", vis);
+    return {
+      set(next) {
+        if (next && typeof next.focus === "number") state.focus = next.focus;
+        if (next && "paused" in next) state.paused = !!next.paused;
+        fit();
+      },
+      retint,
+      destroy(loseContext) {
+        state.dead = true;
         cancelAnimationFrame(state.raf);
         if (ro) ro.disconnect();
         if (io) io.disconnect();
         document.removeEventListener("visibilitychange", vis);
-        api.current = null;
         impl.dispose();
         r.dispose();
+        if (loseContext && r.forceContextLoss) r.forceContextLoss();
+      }
+    };
+  }
+
+  // ../ds/project/components/src/brand.jsx
+  function Tint({ tint = "o", theme, as: Tag = "div", className, style, children, ...rest }) {
+    return /* @__PURE__ */ React.createElement(TintContext.Provider, { value: tint }, /* @__PURE__ */ React.createElement(Tag, { className, "data-tint": tint, "data-theme": theme, style, ...rest }, children));
+  }
+  var TINT_NAMES = { o: "Blue", b: "Ice", a: "Silver", g: "Gold", k: "Amber", m: "Red" };
+  function TintPicker({ value, defaultValue = "o", onChange, label = true, className, ...rest }) {
+    const [inner, setInner] = React.useState(defaultValue);
+    const current = value !== void 0 ? value : inner;
+    return /* @__PURE__ */ React.createElement("div", { className: cx("ts-tintpick", className), role: "group", "aria-label": "Project tint", ...rest }, label ? /* @__PURE__ */ React.createElement("span", { className: "ts-label" }, label === true ? "Tint " + current.toUpperCase() : label) : null, Object.keys(TINT_NAMES).map((t) => /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        key: t,
+        type: "button",
+        className: "ts-tintpick__opt",
+        "data-tint": t,
+        "aria-pressed": t === current,
+        "aria-label": "Tint " + t.toUpperCase() + ", " + TINT_NAMES[t],
+        title: TINT_NAMES[t],
+        onClick: () => {
+          setInner(t);
+          if (onChange) onChange(t);
+        }
+      },
+      /* @__PURE__ */ React.createElement("i", null)
+    )));
+  }
+  function Register({ value = "stage", as: Tag = "div", className, children, ...rest }) {
+    return /* @__PURE__ */ React.createElement(Tag, { className, "data-register": value === "compact" ? "compact" : "stage", ...rest }, children);
+  }
+  var MARK_FULL = { "loops": "M32 32L32.0 31.9L31.9 31.7L31.8 31.3L31.8 30.7L31.8 30.1L31.9 29.2L32.2 28.3L32.5 27.4L33.1 26.4L33.8 25.4L34.6 24.4L35.6 23.6L36.7 22.9L37.9 22.3L39.1 21.9L40.4 21.8L41.7 21.8L42.9 22.1L44.0 22.5L45.0 23.2L45.8 24.0L46.4 25.0L46.8 26.1L46.9 27.2L46.8 28.4L46.5 29.5L46.0 30.6L45.2 31.7L44.3 32.6L43.2 33.3L42.1 33.9L40.8 34.4L39.6 34.6L38.3 34.7L37.1 34.6L36.0 34.4L35.0 34.1L34.1 33.8L33.4 33.3L32.9 32.9L32.4 32.6L32.2 32.3L32.0 32.1ZM32 32L32.0 31.9L31.8 31.7L31.6 31.4L31.1 31.1L30.6 30.7L29.9 30.2L29.0 29.9L28.0 29.6L26.9 29.4L25.7 29.3L24.4 29.4L23.2 29.6L21.9 30.1L20.8 30.7L19.7 31.4L18.8 32.3L18.0 33.4L17.5 34.5L17.2 35.6L17.1 36.8L17.2 37.9L17.6 39.0L18.2 40.0L19.0 40.8L20.0 41.5L21.1 41.9L22.3 42.2L23.6 42.2L24.9 42.1L26.1 41.7L27.3 41.1L28.4 40.4L29.4 39.6L30.2 38.6L30.9 37.6L31.5 36.6L31.8 35.7L32.1 34.8L32.2 33.9L32.2 33.3L32.2 32.7L32.1 32.3L32.0 32.1ZM32 32L31.9 31.9L31.8 31.5L31.7 30.8L31.6 29.8L31.7 28.6L31.9 27.2L32.3 25.6L33.0 23.9L33.9 22.1L35.1 20.4L36.6 18.8L38.3 17.3L40.2 16.0L42.3 15.1L44.5 14.4L46.7 14.1L48.9 14.2L51.0 14.6L53.0 15.4L54.7 16.6L56.1 18.0L57.2 19.7L57.8 21.6L58.1 23.6L58.0 25.7L57.4 27.7L56.5 29.6L55.2 31.4L53.5 33.0L51.7 34.3L49.6 35.4L47.5 36.1L45.2 36.6L43.0 36.7L40.9 36.6L39.0 36.2L37.2 35.7L35.7 35.1L34.5 34.4L33.5 33.6L32.8 33.0L32.3 32.5L32.1 32.1ZM32 32L31.9 31.9L31.7 31.5L31.2 31.0L30.5 30.4L29.5 29.6L28.3 28.9L26.8 28.3L25.0 27.8L23.1 27.4L21.0 27.3L18.8 27.4L16.5 27.9L14.4 28.6L12.3 29.7L10.5 31.0L8.8 32.6L7.5 34.4L6.6 36.3L6.0 38.3L5.9 40.4L6.2 42.4L6.8 44.3L7.9 46.0L9.3 47.4L11.0 48.6L13.0 49.4L15.1 49.8L17.3 49.9L19.5 49.6L21.7 48.9L23.8 48.0L25.7 46.7L27.4 45.2L28.9 43.6L30.1 41.9L31.0 40.1L31.7 38.4L32.1 36.8L32.3 35.4L32.4 34.2L32.3 33.2L32.2 32.5L32.1 32.1Z", "sw": 2.2, "beams": "M27.7 24.7L16.4 5.2A31 31 0 0 1 20.5 3.2L28.8 24.1A8.5 8.5 0 0 0 27.7 24.7ZM36.3 39.3L47.6 58.8A31 31 0 0 1 43.5 60.8L35.2 39.9A8.5 8.5 0 0 0 36.3 39.3Z", "core": 5 };
+  var MARK_SMALL = { "loops": "M32 32L32.0 31.9L31.8 31.5L31.7 30.9L31.7 30.0L31.7 28.8L31.9 27.5L32.3 26.0L32.9 24.5L33.8 22.8L34.9 21.2L36.2 19.7L37.8 18.3L39.6 17.2L41.6 16.3L43.6 15.7L45.7 15.4L47.7 15.5L49.7 15.9L51.5 16.6L53.1 17.7L54.4 19.0L55.4 20.6L56.0 22.3L56.3 24.2L56.1 26.1L55.6 28.0L54.7 29.8L53.5 31.5L52.0 32.9L50.3 34.2L48.4 35.1L46.4 35.8L44.3 36.2L42.3 36.4L40.3 36.3L38.5 35.9L36.9 35.5L35.5 34.9L34.3 34.2L33.4 33.5L32.7 32.9L32.3 32.4L32.1 32.1ZM32 32L31.9 31.9L31.7 31.6L31.3 31.1L30.6 30.5L29.7 29.8L28.5 29.1L27.1 28.5L25.5 28.1L23.7 27.7L21.7 27.6L19.7 27.8L17.6 28.2L15.6 28.9L13.7 29.8L12.0 31.1L10.5 32.5L9.3 34.2L8.4 36.0L7.9 37.9L7.7 39.8L8.0 41.7L8.6 43.4L9.6 45.0L10.9 46.3L12.5 47.4L14.3 48.1L16.3 48.5L18.3 48.6L20.4 48.3L22.4 47.7L24.4 46.8L26.2 45.7L27.8 44.3L29.1 42.8L30.2 41.2L31.1 39.5L31.7 38.0L32.1 36.5L32.3 35.2L32.3 34.0L32.3 33.1L32.2 32.5L32.0 32.1Z", "sw": 4.2, "beams": "M27.2 25.0L14.7 6.3A31 31 0 0 1 22.4 2.5L29.4 23.9A8.5 8.5 0 0 0 27.2 25.0ZM36.8 39.0L49.3 57.7A31 31 0 0 1 41.6 61.5L34.6 40.1A8.5 8.5 0 0 0 36.8 39.0Z", "core": 7 };
+  function Glyph({ size = 20, form = "auto", title, className, ...rest }) {
+    const m = form === "small" || form !== "full" && size < 24 ? MARK_SMALL : MARK_FULL;
+    return /* @__PURE__ */ React.createElement("svg", { className: cx("ts-glyph", className), width: size, height: size, viewBox: "0 0 64 64", fill: "currentColor", role: title ? "img" : void 0, "aria-label": title, "aria-hidden": title ? void 0 : true, ...rest }, /* @__PURE__ */ React.createElement("path", { d: m.loops, fill: "none", stroke: "currentColor", strokeWidth: m.sw, strokeLinejoin: "round" }), /* @__PURE__ */ React.createElement("path", { d: m.beams }), /* @__PURE__ */ React.createElement("circle", { cx: "32", cy: "32", r: m.core }));
+  }
+  var BELT = { w: 320, h: 120, cx: 160, cy: 60, core: 13, tilt: -10, orbits: [[54, 14], [100, 26], [150, 40]] };
+  var CROSS = { w: 240, h: 200, cx: 120, cy: 100, core: 30, tilt: 0, orbits: [[104, 36, -22], [66, 88, 18]] };
+  function OrbitMotif({ variant = "belt", orbits, satellites, className, ...rest }) {
+    const g = variant === "cross" ? CROSS : BELT;
+    const list = g.orbits.slice(0, orbits || g.orbits.length);
+    const sats = satellites || (variant === "cross" ? [{ orbit: 1, angle: 160, tone: "counter" }, { orbit: 2, angle: -60 }] : [{ orbit: 1, angle: 200 }, { orbit: 2, angle: -40 }, { orbit: 3, angle: 150, tone: "counter" }]);
+    const at = (s) => {
+      const o = list[Math.min(list.length, Math.max(1, s.orbit || 1)) - 1];
+      const a = (s.angle || 0) * Math.PI / 180, t = (o[2] === void 0 ? g.tilt : o[2]) * Math.PI / 180;
+      const x = o[0] * Math.cos(a), y = o[1] * Math.sin(a);
+      return [Math.round((g.cx + x * Math.cos(t) - y * Math.sin(t)) * 10) / 10, Math.round((g.cy + x * Math.sin(t) + y * Math.cos(t)) * 10) / 10];
+    };
+    return /* @__PURE__ */ React.createElement("svg", { className: cx("ts-motif", className), width: g.w, height: g.h, viewBox: `0 0 ${g.w} ${g.h}`, fill: "none", "aria-hidden": "true", ...rest }, list.map((o, i) => /* @__PURE__ */ React.createElement("ellipse", { key: i, className: "ts-motif__orbit", cx: g.cx, cy: g.cy, rx: o[0], ry: o[1], transform: `rotate(${o[2] === void 0 ? g.tilt : o[2]} ${g.cx} ${g.cy})` })), /* @__PURE__ */ React.createElement("circle", { className: "ts-motif__core", cx: g.cx, cy: g.cy, r: g.core }), /* @__PURE__ */ React.createElement("circle", { className: "ts-motif__spec", cx: Math.round((g.cx - g.core * 0.32) * 10) / 10, cy: Math.round((g.cy - g.core * 0.32) * 10) / 10, r: Math.round(g.core * 2.6) / 10 }), sats.map((s, i) => {
+      const p = at(s);
+      if (s.tone === "alert") return /* @__PURE__ */ React.createElement("circle", { key: i, cx: p[0], cy: p[1], r: "3.5", fill: "none", stroke: "var(--alert)", strokeWidth: "1.5" });
+      if (s.tone === "ok") return /* @__PURE__ */ React.createElement("circle", { key: i, cx: p[0], cy: p[1], r: "3.5", fill: "var(--ok)" });
+      return /* @__PURE__ */ React.createElement("circle", { key: i, className: cx("ts-motif__sat", s.tone === "counter" && "ts-motif__sat--counter"), cx: p[0], cy: p[1], r: "3" });
+    }));
+  }
+  function Scene({ variant = "pulsar", tint, focus = 0.5, density = "full", paused = false, className, style, children, ...rest }) {
+    const box = React.useRef(null), canvas = React.useRef(null), api = React.useRef(null);
+    const [live, setLive] = React.useState(true);
+    const t = useTint(tint);
+    React.useEffect(() => {
+      const ctl = startScene(box.current, canvas.current, { variant, density, focus, paused });
+      if (!ctl) {
+        setLive(false);
+        return void 0;
+      }
+      api.current = ctl;
+      return () => {
+        api.current = null;
+        ctl.destroy();
       };
     }, [density, variant]);
     React.useEffect(() => {
       if (api.current) api.current.retint();
-    }, [tint, tStyle && tStyle["--accent"], variant]);
+    }, [t, variant]);
     React.useEffect(() => {
-      if (api.current) {
-        api.current.state.focus = focus;
-        api.current.state.paused = paused;
-        api.current.fit();
-      }
+      if (api.current) api.current.set({ focus, paused });
     }, [focus, paused, variant]);
-    return /* @__PURE__ */ React.createElement("div", { ref: box, className: cx("ts-scene", className), "data-theme": "dark", style: { ...tStyle, ...style }, "aria-hidden": "true", ...rest }, live ? /* @__PURE__ */ React.createElement("canvas", { ref: canvas, key: variant }) : /* @__PURE__ */ React.createElement("div", { className: "ts-scene__fallback" }, variant === "pulsar" ? /* @__PURE__ */ React.createElement(Glyph, { size: 160, form: "full" }) : /* @__PURE__ */ React.createElement(OrbitMotif, { variant: "cross" })), children);
+    return /* @__PURE__ */ React.createElement("div", { ref: box, className: cx("ts-scene", className), "data-theme": "dark", "data-tint": t, style, "aria-hidden": "true", ...rest }, live ? /* @__PURE__ */ React.createElement("canvas", { ref: canvas, key: variant }) : /* @__PURE__ */ React.createElement("div", { className: "ts-scene__fallback" }, variant === "core" ? /* @__PURE__ */ React.createElement(OrbitMotif, { variant: "cross" }) : /* @__PURE__ */ React.createElement(Glyph, { size: 160, form: "full" })), children);
   }
 
   // ../ds/project/components/src/actions.jsx
@@ -601,7 +613,7 @@
   });
   function Table({ columns = [], rows = [], rowKey = "id", selectedKey, onSelect, caption, size, className, ...rest }) {
     const cell = (c) => cx(c.lead && "ts-table__lead", c.mono && "ts-table__mono", c.align === "right" && "ts-table__right");
-    return /* @__PURE__ */ React.createElement("table", { className: cx("ts-table", onSelect && "ts-table--selectable", reg(size), className), ...rest }, caption ? /* @__PURE__ */ React.createElement("caption", { style: { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" } }, caption) : null, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, columns.map((c) => /* @__PURE__ */ React.createElement("th", { key: c.key, scope: "col", className: c.align === "right" ? "ts-table__right" : void 0, style: c.width ? { width: c.width } : void 0 }, c.label)))), /* @__PURE__ */ React.createElement("tbody", null, rows.map((row, i) => {
+    return /* @__PURE__ */ React.createElement("table", { className: cx("ts-table", onSelect && "ts-table--selectable", reg(size), className), ...rest }, caption ? /* @__PURE__ */ React.createElement("caption", { className: "ts-sr" }, caption) : null, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, columns.map((c) => /* @__PURE__ */ React.createElement("th", { key: c.key, scope: "col", className: c.align === "right" ? "ts-table__right" : void 0, style: c.width ? { width: c.width } : void 0 }, c.label)))), /* @__PURE__ */ React.createElement("tbody", null, rows.map((row, i) => {
       const k = row[rowKey] !== void 0 ? row[rowKey] : i, sel = selectedKey !== void 0 && selectedKey === k;
       return /* @__PURE__ */ React.createElement(
         "tr",
@@ -820,8 +832,8 @@
     return /* @__PURE__ */ React.createElement(Tag, { className: cx("ts-kicker", plain && "ts-kicker--plain", className), ...rest }, children);
   }
   function Hero({ kicker, title, text, actions, art, nav, corner, theme = "dark", className, style, children, ...rest }) {
-    const tStyle = useTintStyle();
-    return /* @__PURE__ */ React.createElement("section", { className: cx("ts-hero ts-stage", className), "data-theme": theme, style: { ...tStyle, ...style }, ...rest }, art ? /* @__PURE__ */ React.createElement("div", { className: "ts-hero__art" }, art) : null, nav ? /* @__PURE__ */ React.createElement("div", { className: "ts-hero__nav" }, nav) : null, corner ? /* @__PURE__ */ React.createElement("div", { className: "ts-hero__corner" }, corner) : null, /* @__PURE__ */ React.createElement("div", { className: "ts-hero__copy" }, kicker ? /* @__PURE__ */ React.createElement(Kicker, null, kicker) : null, /* @__PURE__ */ React.createElement("h1", { className: "ts-hero__title" }, title), text ? /* @__PURE__ */ React.createElement("p", { className: "ts-hero__text" }, text) : null, actions ? /* @__PURE__ */ React.createElement("div", { className: "ts-hero__actions" }, actions) : null, children));
+    const t = useTint();
+    return /* @__PURE__ */ React.createElement("section", { className: cx("ts-hero", className), "data-theme": theme, "data-tint": t, "data-register": "stage", style, ...rest }, art ? /* @__PURE__ */ React.createElement("div", { className: "ts-hero__art" }, art) : null, nav ? /* @__PURE__ */ React.createElement("div", { className: "ts-hero__nav" }, nav) : null, corner ? /* @__PURE__ */ React.createElement("div", { className: "ts-hero__corner" }, corner) : null, /* @__PURE__ */ React.createElement("div", { className: "ts-hero__copy" }, kicker ? /* @__PURE__ */ React.createElement(Kicker, null, kicker) : null, /* @__PURE__ */ React.createElement("h1", { className: "ts-hero__title" }, title), text ? /* @__PURE__ */ React.createElement("p", { className: "ts-hero__text" }, text) : null, actions ? /* @__PURE__ */ React.createElement("div", { className: "ts-hero__actions" }, actions) : null, children));
   }
   function FeatureCard({ index, title, text, link, className, children, ...rest }) {
     return /* @__PURE__ */ React.createElement("article", { className: cx("ts-feature", className), ...rest }, index !== void 0 ? /* @__PURE__ */ React.createElement("div", { className: "ts-feature__index" }, index) : null, /* @__PURE__ */ React.createElement("h3", { className: "ts-feature__title" }, title), text ? /* @__PURE__ */ React.createElement("p", { className: "ts-feature__text" }, text) : null, children, link ? /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement(Link, { href: link.href, quiet: true }, link.label)) : null);
@@ -853,8 +865,8 @@
     return /* @__PURE__ */ React.createElement("div", { className, ...rest }, /* @__PURE__ */ React.createElement("div", { className: "ts-bignum" }, value, unit ? /* @__PURE__ */ React.createElement("span", { className: "ts-bignum__unit" }, unit) : null), caption ? /* @__PURE__ */ React.createElement("span", { className: "ts-bignum__caption ts-label" }, caption) : null);
   }
   function Slide({ layout = "title", kicker, title, text, number, unit, footer = "tsprock.dev", page, art, theme, tint, className, style, children, ...rest }) {
-    const tStyle = useTintStyle(tint);
-    return /* @__PURE__ */ React.createElement("section", { className: cx("ts-slide", "ts-slide--" + layout, className), "data-theme": theme, style: { ...theme || tint ? tStyle : null, ...style }, ...rest }, art ? /* @__PURE__ */ React.createElement("div", { className: "ts-slide__art" }, art) : null, /* @__PURE__ */ React.createElement("div", { className: "ts-slide__in" }, kicker ? /* @__PURE__ */ React.createElement("div", { className: "ts-slide__kicker" }, kicker) : null, layout === "number" && number !== void 0 ? /* @__PURE__ */ React.createElement(BigNumber, { className: "ts-slide__num", value: number, unit }) : null, title ? /* @__PURE__ */ React.createElement("h2", { className: "ts-slide__title" }, title) : null, text ? /* @__PURE__ */ React.createElement("p", { className: "ts-slide__text" }, text) : null, children ? /* @__PURE__ */ React.createElement("div", { className: "ts-slide__body" }, children) : null), /* @__PURE__ */ React.createElement("div", { className: "ts-slide__foot" }, /* @__PURE__ */ React.createElement("span", null, footer), page !== void 0 ? /* @__PURE__ */ React.createElement("span", null, page) : null));
+    const t = useTint(tint);
+    return /* @__PURE__ */ React.createElement("section", { className: cx("ts-slide", "ts-slide--" + layout, className), "data-theme": theme, "data-tint": theme || tint ? t : void 0, style, ...rest }, art ? /* @__PURE__ */ React.createElement("div", { className: "ts-slide__art" }, art) : null, /* @__PURE__ */ React.createElement("div", { className: "ts-slide__in" }, kicker ? /* @__PURE__ */ React.createElement("div", { className: "ts-slide__kicker" }, kicker) : null, layout === "number" && number !== void 0 ? /* @__PURE__ */ React.createElement(BigNumber, { className: "ts-slide__num", value: number, unit }) : null, title ? /* @__PURE__ */ React.createElement("h2", { className: "ts-slide__title" }, title) : null, text ? /* @__PURE__ */ React.createElement("p", { className: "ts-slide__text" }, text) : null, children ? /* @__PURE__ */ React.createElement("div", { className: "ts-slide__body" }, children) : null), /* @__PURE__ */ React.createElement("div", { className: "ts-slide__foot" }, /* @__PURE__ */ React.createElement("span", null, footer), page !== void 0 ? /* @__PURE__ */ React.createElement("span", null, page) : null));
   }
 
   // ../ds/project/components/src/index.jsx

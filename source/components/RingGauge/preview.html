@@ -1,0 +1,18 @@
+<!-- @dsCard group="Status" height=124 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>RingGauge — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {className:'ts-row', style:{gap:32}}, h(T.RingGauge, {value:75}), h(T.RingGauge, {value:23, label:'CPU'}), h(T.RingGauge, {value:38, size:64, variant:'compact', label:'CPU'}),
+  h(T.RingGauge, {value:72, size:64, variant:'compact', label:'Mem'}), h(T.RingGauge, {value:94, size:64, variant:'compact', label:'Disk', tone:'alert'}))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

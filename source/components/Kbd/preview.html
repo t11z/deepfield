@@ -1,0 +1,17 @@
+<!-- @dsCard group="Status" height=58 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Kbd — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {className:'ts-row', style:{gap:16}}, h(T.Kbd, null, '/'), h('span', {className:'ts-row', style:{gap:4}}, h(T.Kbd, null, '⌘'), h(T.Kbd, null, 'K')), h(T.Kbd, null, 'Esc'))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

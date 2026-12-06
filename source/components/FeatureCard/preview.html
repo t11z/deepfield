@@ -1,0 +1,19 @@
+<!-- @dsCard group="Marketing" height=258 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>FeatureCard — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {style:{display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:20}}, h(T.FeatureCard, {index:'01', title:'Deterministic checks', text:'Same input, same verdict. Every check is a pure function over local files.', link:{label:'How checks work', href:'#'}}),
+  h(T.FeatureCard, {index:'02', title:'Zero knowledge', text:'Text is sanitised in the browser and never leaves the device.', link:{label:'Read the design', href:'#'}}),
+  h(T.FeatureCard, {index:'03', title:'Self-hosted', text:'One binary, no account, no telemetry.', link:{label:'Install', href:'#'}}))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

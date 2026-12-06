@@ -1,0 +1,19 @@
+<!-- @dsCard group="Marke" height=70 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tint — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {className:'ts-row', style:{gap:20}}, ['o','b','a','g','k','m'].map(function (t) {
+  return h(T.Tint, {key:t, tint:t, className:'ts-row'}, h(T.Glyph, {size:22}), h(T.Button, {variant:'primary', size:'compact'}, 'Tint ' + t.toUpperCase()));
+}))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

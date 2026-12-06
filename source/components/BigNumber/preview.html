@@ -1,0 +1,17 @@
+<!-- @dsCard group="Slides" height=160 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>BigNumber — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {className:'ts-row', style:{gap:64, alignItems:'flex-start'}}, h(T.BigNumber, {value:'12', unit:'works', caption:'Shipped in 24 months'}), h(T.BigNumber, {value:'99.2', unit:'%', caption:'Fleet uptime'}))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

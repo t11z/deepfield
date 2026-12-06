@@ -1,0 +1,18 @@
+<!-- @dsCard group="Status" height=152 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Toast — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {className:'ts-stack', style:{gap:12, alignItems:'flex-start'}}, h(T.Toast, {tone:'ok', action:h(T.Button, {variant:'ghost', size:'compact'}, 'Undo'), onClose:function () {}}, 'Update 1.8.2 queued for vega-laptop'),
+  h(T.Toast, {tone:'alert', onClose:function () {}}, 'Could not reach lyra-mini'))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

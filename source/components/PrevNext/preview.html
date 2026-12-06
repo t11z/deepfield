@@ -1,0 +1,17 @@
+<!-- @dsCard group="Navigation" height=114 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>PrevNext — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {style:{maxWidth:640}}, h(T.PrevNext, {prev:{label:'First scan', href:'#'}, next:{label:'Writing checks', href:'#'}}))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

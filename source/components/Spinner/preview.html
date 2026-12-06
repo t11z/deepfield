@@ -1,0 +1,17 @@
+<!-- @dsCard group="Status" height=82 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Spinner — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {className:'ts-row', style:{gap:24}}, h(T.Spinner, {size:14}), h(T.Spinner, null), h(T.Spinner, {size:28}), h(T.Button, {loading:true}, 'Scanning'))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

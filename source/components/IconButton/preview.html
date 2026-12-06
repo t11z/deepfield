@@ -1,0 +1,26 @@
+<!-- @dsCard group="Aktionen" height=114 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>IconButton — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function both(fn) {
+    return h('div', {className:'ts-split'},
+      h('div', {className:'ts-stack'}, h('div', {className:'ts-label'}, 'Stage'), fn('stage')),
+      h(T.Register, {value:'compact', className:'ts-stack'}, h('div', {className:'ts-label'}, 'Compact'), fn('compact')));
+  }
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+both(function () { return h('div', {className:'ts-row'},
+  h(T.IconButton, {label:'Close'}, h('svg', {width:10, height:10, viewBox:'0 0 10 10', fill:'none'}, h('path', {d:'M1 1l8 8M9 1L1 9', stroke:'currentColor', strokeWidth:1.4, strokeLinecap:'round'}))),
+  h(T.IconButton, {label:'Add'}, h('svg', {width:12, height:12, viewBox:'0 0 12 12', fill:'none'}, h('path', {d:'M6 1v10M1 6h10', stroke:'currentColor', strokeWidth:1.4, strokeLinecap:'round'}))),
+  h(T.IconButton, {label:'More'}, h('svg', {width:14, height:4, viewBox:'0 0 14 4'}, h('circle', {cx:2, cy:2, r:1.5, fill:'currentColor'}), h('circle', {cx:7, cy:2, r:1.5, fill:'currentColor'}), h('circle', {cx:12, cy:2, r:1.5, fill:'currentColor'}))),
+  h(T.IconButton, {label:'Disabled', disabled:true}, h('svg', {width:12, height:12, viewBox:'0 0 12 12', fill:'none'}, h('path', {d:'M6 1v10M1 6h10', stroke:'currentColor', strokeWidth:1.4, strokeLinecap:'round'})))); })
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

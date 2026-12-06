@@ -1,0 +1,47 @@
+<!-- @dsCard group="Schauseiten" height=700 width=1200 subtitle="Compact-Register aus Komponenten: Admin-UI für kenny in Tönung K, Zeilen wählbar" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Compact — preview</title>
+<style>body.ts-canvas { padding: 0; } #root { width: 1200px; }</style></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  var DEV = [{id:'atlas', state:'Online', host:'atlas-desktop', system:'Windows 11 Pro', cpu:38, mem:72, seen:'00:00:04', up:'6 d 04:12', addr:'10.0.4.21', agent:'1.8.2'},
+    {id:'vega', state:'Online', host:'vega-laptop', system:'Windows 11 Home', cpu:12, mem:54, seen:'00:02:11', up:'1 d 09:40', addr:'10.0.4.34', agent:'1.8.2'},
+    {id:'orion', state:'Online', host:'orion-studio', system:'Windows 11 Pro', cpu:19, mem:57, seen:'00:00:41', up:'12 d 22:03', addr:'10.0.4.18', agent:'1.8.1'},
+    {id:'lyra', state:'Offline', host:'lyra-mini', system:'Windows 10 Home', cpu:null, mem:null, seen:'03:14:50', up:'no data', addr:'10.0.4.23', agent:'1.7.9'}];
+  function meter(v) { return v === null ? h('span', {className:'ts-table__mono', style:{color:'var(--muted)'}}, 'no data') : h(T.Progress, {inline:true, value:v}); }
+  function state(v) { return h(T.StatusDot, {tone:v === 'Online' ? 'ok' : 'alert'}, v); }
+  function App() {
+    var s = React.useState('atlas'), sel = DEV.filter(function (d) { return d.id === s[0]; })[0];
+    var cols = [{key:'state', label:'State', render:state}, {key:'host', label:'Host', lead:true}, {key:'system', label:'System'}, {key:'cpu', label:'CPU', render:meter}, {key:'mem', label:'Memory', render:meter}, {key:'seen', label:'Last seen', mono:true, align:'right'}];
+    var log = [{id:1, time:'03:14:50', host:'lyra-mini', event:'Agent heartbeat lost', state:h(T.StatusDot, {tone:'alert'}, 'Alert')}, {id:2, time:'02:00:12', host:'vega-laptop', event:'Update 1.8.2 installed', state:h(T.StatusDot, {tone:'ok'}, 'Done')},
+      {id:3, time:'01:47:03', host:'atlas-desktop', event:'Session opened by Thomas', state:h(T.StatusDot, {tone:'neutral'}, 'Info')}];
+    return h(T.Tint, {tint:'k'}, h(T.Register, {value:'compact'}, h(T.Shell, {style:{minHeight:700},
+      side:[h(T.Brand, {key:1, name:'kenny', style:{padding:'2px 8px 0'}}),
+        h(T.SideNav, {key:2, value:'fleet', sections:[{label:'Monitor', items:[{id:'fleet', label:'Fleet'}, {id:'devices', label:'Devices'}, {id:'alerts', label:'Alerts', badge:1}, {id:'updates', label:'Updates'}]},
+          {label:'Manage', items:[{id:'policies', label:'Policies'}, {id:'audit', label:'Audit log'}, {id:'settings', label:'Settings'}]}]})],
+      sideFooter:h('div', {className:'ts-row', style:{gap:10, padding:'0 8px', flexWrap:'nowrap'}}, h(T.Avatar, {name:'Thomas Sprock'}),
+        h('div', null, h('div', {style:{color:'var(--ink)', fontWeight:600, lineHeight:'16px'}}, 'Thomas'), h('div', {className:'ts-label'}, 'Owner'))),
+      top:h(T.TopBar, {brand:h(T.Breadcrumbs, {items:[{label:'Fleet', href:'#'}, {label:'Overview'}]}),
+        end:[h(T.Input, {key:1, placeholder:'Search devices', suffix:h(T.Kbd, null, '/'), 'aria-label':'Search devices', style:{width:220}}), h(T.Button, {key:2}, 'Export'), h(T.Button, {key:3, variant:'primary'}, 'Add device')]}),
+      header:h('div', {style:{display:'flex', alignItems:'center', justifyContent:'space-between', gap:20}},
+        h(T.StatGroup, null, h(T.Stat, {label:'Online', value:'3', unit:'of 4', delta:'1 offline since 03:14', deltaTone:'alert'}), h(T.Stat, {label:'CPU avg', value:'23', unit:'%', delta:'−4 vs. last hour', deltaTone:'ok'}),
+          h(T.Stat, {label:'Memory avg', value:'61', unit:'%', delta:'stable', deltaTone:'ok'}), h(T.Stat, {label:'Updates', value:'2', unit:'pending', delta:'next window 02:00'})),
+        h(T.OrbitMotif, {style:{margin:'-22px -8px -22px 0', flex:'none'}, satellites:[{orbit:1, angle:190, tone:'ok'}, {orbit:2, angle:-30, tone:'ok'}, {orbit:3, angle:20, tone:'ok'}, {orbit:3, angle:175, tone:'alert'}]})),
+      aside:h(T.Panel, {title:sel.host, footer:[h(T.Button, {key:1, variant:'primary', style:{flex:1}}, 'Open session'), h(T.Button, {key:2}, 'Logs')]},
+        h('div', {className:'ts-row', style:{justifyContent:'space-around', marginBottom:14}},
+          sel.cpu === null ? h(T.StatusDot, {tone:'alert'}, 'Offline since 03:14') : [h(T.RingGauge, {key:1, value:sel.cpu, size:68, variant:'compact', label:'CPU'}), h(T.RingGauge, {key:2, value:sel.mem, size:68, variant:'compact', label:'Mem'})]),
+        h(T.KeyValue, {items:[['Uptime', sel.up], ['Address', sel.addr], ['Agent', sel.agent], ['Policy', 'family-default']]}))},
+      h(T.Panel, {title:'Devices', flush:true, actions:[h(T.Chip, {key:1, selected:true, count:4, onClick:function () {}}, 'All'), h(T.Chip, {key:2, tone:'ok', count:3, onClick:function () {}}, 'Online'), h(T.Chip, {key:3, tone:'alert', count:1, onClick:function () {}}, 'Offline')],
+        footer:[h('span', {key:1, className:'ts-label', style:{marginRight:'auto'}}, '4 devices · 1 selected'), h(T.Button, {key:2}, 'Restart agent'), h(T.Button, {key:3}, 'Run update')]},
+        h(T.Table, {caption:'Devices', columns:cols, rows:DEV, selectedKey:s[0], onSelect:s[1]})),
+      h(T.Panel, {title:'Activity', flush:true, actions:h('span', {className:'ts-label'}, 'Last 3 hours')},
+        h(T.Table, {caption:'Activity', columns:[{key:'time', label:'Time', mono:true, width:96}, {key:'host', label:'Host', lead:true}, {key:'event', label:'Event'}, {key:'state', label:'Result', align:'right'}], rows:log})))));
+  }
+  function mount() { ReactDOM.createRoot(document.getElementById('root')).render(h(App)); }
+  mount();
+</script>
+</body>
+</html>

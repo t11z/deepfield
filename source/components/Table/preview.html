@@ -1,0 +1,26 @@
+<!-- @dsCard group="Daten" height=303 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Table — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h(function Demo() {
+  var s = React.useState('atlas'), sel = s[0], set = s[1];
+  var cols = [{key:'state', label:'State', render:function (v) { return h(T.StatusDot, {tone:v === 'Online' ? 'ok' : 'alert'}, v); }}, {key:'host', label:'Host', lead:true}, {key:'system', label:'System'},
+    {key:'cpu', label:'CPU', render:function (v) { return v === null ? h('span', {className:'ts-table__mono', style:{color:'var(--muted)'}}, 'no data') : h(T.Progress, {inline:true, value:v}); }},
+    {key:'seen', label:'Last seen', mono:true, align:'right'}];
+  var rows = [{id:'atlas', state:'Online', host:'atlas-desktop', system:'Windows 11 Pro', cpu:38, seen:'00:00:04'}, {id:'vega', state:'Online', host:'vega-laptop', system:'Windows 11 Home', cpu:12, seen:'00:02:11'},
+    {id:'orion', state:'Online', host:'orion-studio', system:'Windows 11 Pro', cpu:19, seen:'00:00:41'}, {id:'lyra', state:'Offline', host:'lyra-mini', system:'Windows 10 Home', cpu:null, seen:'03:14:50'}];
+  return h(T.Register, {value:'compact'}, h(T.Panel, {title:'Devices', flush:true, footer:h('span', {className:'ts-label'}, '4 devices · 1 selected')},
+    h(T.Table, {caption:'Devices', columns:cols, rows:rows, selectedKey:sel, onSelect:set})));
+})
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

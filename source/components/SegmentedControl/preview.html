@@ -1,0 +1,23 @@
+<!-- @dsCard group="Aktionen" height=114 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SegmentedControl — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function both(fn) {
+    return h('div', {className:'ts-split'},
+      h('div', {className:'ts-stack'}, h('div', {className:'ts-label'}, 'Stage'), fn('stage')),
+      h(T.Register, {value:'compact', className:'ts-stack'}, h('div', {className:'ts-label'}, 'Compact'), fn('compact')));
+  }
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+both(function () { return h('div', {className:'ts-row'}, h(T.SegmentedControl, {'aria-label':'Theme', options:[{value:'dark', label:'Dark'}, {value:'light', label:'Light'}], defaultValue:'dark'}),
+  h(T.SegmentedControl, {'aria-label':'Range', options:[{value:'1h', label:'1 h'}, {value:'24h', label:'24 h'}, {value:'7d', label:'7 d'}], defaultValue:'24h'})); })
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

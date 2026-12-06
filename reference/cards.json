@@ -1,0 +1,490 @@
+[
+  {
+    "name": "Avatar",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 80
+  },
+  {
+    "name": "BigNumber",
+    "kind": "components",
+    "group": "Slides",
+    "subtitle": "",
+    "width": null,
+    "height": 160
+  },
+  {
+    "name": "Brand",
+    "kind": "components",
+    "group": "Marke",
+    "subtitle": "",
+    "width": null,
+    "height": 68
+  },
+  {
+    "name": "Breadcrumbs",
+    "kind": "components",
+    "group": "Navigation",
+    "subtitle": "",
+    "width": null,
+    "height": 100
+  },
+  {
+    "name": "Button",
+    "kind": "components",
+    "group": "Aktionen",
+    "subtitle": "",
+    "width": null,
+    "height": 168
+  },
+  {
+    "name": "Callout",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 217
+  },
+  {
+    "name": "Checkbox",
+    "kind": "components",
+    "group": "Formulare",
+    "subtitle": "",
+    "width": null,
+    "height": 94
+  },
+  {
+    "name": "Chip",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 98
+  },
+  {
+    "name": "CodeBlock",
+    "kind": "components",
+    "group": "Daten",
+    "subtitle": "",
+    "width": null,
+    "height": 182
+  },
+  {
+    "name": "Compact",
+    "kind": "pages",
+    "group": "Schauseiten",
+    "subtitle": "Compact-Register aus Komponenten: Admin-UI für kenny in Tönung K, Zeilen wählbar",
+    "width": 1200,
+    "height": 700
+  },
+  {
+    "name": "Cover",
+    "kind": "pages",
+    "group": "",
+    "subtitle": "",
+    "width": null,
+    "height": 288
+  },
+  {
+    "name": "Disclosure",
+    "kind": "components",
+    "group": "Flächen",
+    "subtitle": "",
+    "width": null,
+    "height": 241
+  },
+  {
+    "name": "Docs",
+    "kind": "pages",
+    "group": "Schauseiten",
+    "subtitle": "Doku im Light-Theme aus Komponenten: Shell, Prose, CodeBlock, Toc",
+    "width": 1200,
+    "height": 852
+  },
+  {
+    "name": "EmptyState",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 349
+  },
+  {
+    "name": "FeatureCard",
+    "kind": "components",
+    "group": "Marketing",
+    "subtitle": "",
+    "width": null,
+    "height": 258
+  },
+  {
+    "name": "Field",
+    "kind": "components",
+    "group": "Formulare",
+    "subtitle": "",
+    "width": null,
+    "height": 272
+  },
+  {
+    "name": "Footer",
+    "kind": "components",
+    "group": "Marketing",
+    "subtitle": "",
+    "width": null,
+    "height": 61
+  },
+  {
+    "name": "Glyph",
+    "kind": "components",
+    "group": "Marke",
+    "subtitle": "",
+    "width": null,
+    "height": 88
+  },
+  {
+    "name": "Hero",
+    "kind": "components",
+    "group": "Marketing",
+    "subtitle": "",
+    "width": null,
+    "height": 440
+  },
+  {
+    "name": "IconButton",
+    "kind": "components",
+    "group": "Aktionen",
+    "subtitle": "",
+    "width": null,
+    "height": 114
+  },
+  {
+    "name": "InlineCode",
+    "kind": "components",
+    "group": "Daten",
+    "subtitle": "",
+    "width": null,
+    "height": 66
+  },
+  {
+    "name": "Input",
+    "kind": "components",
+    "group": "Formulare",
+    "subtitle": "",
+    "width": null,
+    "height": 228
+  },
+  {
+    "name": "Kbd",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 58
+  },
+  {
+    "name": "KeyValue",
+    "kind": "components",
+    "group": "Daten",
+    "subtitle": "",
+    "width": null,
+    "height": 138
+  },
+  {
+    "name": "Kicker",
+    "kind": "components",
+    "group": "Marketing",
+    "subtitle": "",
+    "width": null,
+    "height": 66
+  },
+  {
+    "name": "Link",
+    "kind": "components",
+    "group": "Aktionen",
+    "subtitle": "",
+    "width": null,
+    "height": 66
+  },
+  {
+    "name": "Modal",
+    "kind": "components",
+    "group": "Flächen",
+    "subtitle": "",
+    "width": null,
+    "height": 284
+  },
+  {
+    "name": "OrbitMotif",
+    "kind": "components",
+    "group": "Marke",
+    "subtitle": "",
+    "width": null,
+    "height": 400
+  },
+  {
+    "name": "Pagination",
+    "kind": "components",
+    "group": "Navigation",
+    "subtitle": "",
+    "width": null,
+    "height": 68
+  },
+  {
+    "name": "Panel",
+    "kind": "components",
+    "group": "Flächen",
+    "subtitle": "",
+    "width": null,
+    "height": 250
+  },
+  {
+    "name": "PrevNext",
+    "kind": "components",
+    "group": "Navigation",
+    "subtitle": "",
+    "width": null,
+    "height": 114
+  },
+  {
+    "name": "Progress",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 116
+  },
+  {
+    "name": "ProjectCard",
+    "kind": "components",
+    "group": "Marketing",
+    "subtitle": "",
+    "width": null,
+    "height": 224
+  },
+  {
+    "name": "Prose",
+    "kind": "components",
+    "group": "Doku",
+    "subtitle": "",
+    "width": null,
+    "height": 553
+  },
+  {
+    "name": "Radio",
+    "kind": "components",
+    "group": "Formulare",
+    "subtitle": "",
+    "width": null,
+    "height": 62
+  },
+  {
+    "name": "RadioGroup",
+    "kind": "components",
+    "group": "Formulare",
+    "subtitle": "",
+    "width": null,
+    "height": 178
+  },
+  {
+    "name": "Register",
+    "kind": "components",
+    "group": "Marke",
+    "subtitle": "",
+    "width": null,
+    "height": 202
+  },
+  {
+    "name": "RingGauge",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 124
+  },
+  {
+    "name": "Scene",
+    "kind": "components",
+    "group": "Marke",
+    "subtitle": "",
+    "width": null,
+    "height": 384
+  },
+  {
+    "name": "SegmentedControl",
+    "kind": "components",
+    "group": "Aktionen",
+    "subtitle": "",
+    "width": null,
+    "height": 114
+  },
+  {
+    "name": "Select",
+    "kind": "components",
+    "group": "Formulare",
+    "subtitle": "",
+    "width": null,
+    "height": 116
+  },
+  {
+    "name": "Shell",
+    "kind": "components",
+    "group": "Flächen",
+    "subtitle": "",
+    "width": null,
+    "height": 334
+  },
+  {
+    "name": "SideNav",
+    "kind": "components",
+    "group": "Navigation",
+    "subtitle": "",
+    "width": null,
+    "height": 334
+  },
+  {
+    "name": "Slide",
+    "kind": "components",
+    "group": "Slides",
+    "subtitle": "",
+    "width": null,
+    "height": 533
+  },
+  {
+    "name": "Sparkline",
+    "kind": "components",
+    "group": "Daten",
+    "subtitle": "",
+    "width": null,
+    "height": 76
+  },
+  {
+    "name": "Spectrum",
+    "kind": "pages",
+    "group": "Schauseiten",
+    "subtitle": "Spektralreihe aus Komponenten: sechs Tönungen in beiden Themes",
+    "width": 1200,
+    "height": 478
+  },
+  {
+    "name": "Spinner",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 82
+  },
+  {
+    "name": "Stage",
+    "kind": "pages",
+    "group": "Schauseiten",
+    "subtitle": "Stage-Register aus Komponenten: Hero mit Live-Szene, Glas-Panels, Slides. Szene und Tönung unten rechts umschaltbar",
+    "width": 1200,
+    "height": 858
+  },
+  {
+    "name": "Stat",
+    "kind": "components",
+    "group": "Daten",
+    "subtitle": "",
+    "width": null,
+    "height": 288
+  },
+  {
+    "name": "StatGroup",
+    "kind": "components",
+    "group": "Daten",
+    "subtitle": "",
+    "width": null,
+    "height": 130
+  },
+  {
+    "name": "StatusDot",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 60
+  },
+  {
+    "name": "Switch",
+    "kind": "components",
+    "group": "Formulare",
+    "subtitle": "",
+    "width": null,
+    "height": 140
+  },
+  {
+    "name": "Table",
+    "kind": "components",
+    "group": "Daten",
+    "subtitle": "",
+    "width": null,
+    "height": 303
+  },
+  {
+    "name": "Tabs",
+    "kind": "components",
+    "group": "Flächen",
+    "subtitle": "",
+    "width": null,
+    "height": 157
+  },
+  {
+    "name": "Textarea",
+    "kind": "components",
+    "group": "Formulare",
+    "subtitle": "",
+    "width": null,
+    "height": 166
+  },
+  {
+    "name": "Tint",
+    "kind": "components",
+    "group": "Marke",
+    "subtitle": "",
+    "width": null,
+    "height": 70
+  },
+  {
+    "name": "TintPicker",
+    "kind": "components",
+    "group": "Marke",
+    "subtitle": "",
+    "width": null,
+    "height": 62
+  },
+  {
+    "name": "Toast",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 152
+  },
+  {
+    "name": "Toc",
+    "kind": "components",
+    "group": "Navigation",
+    "subtitle": "",
+    "width": null,
+    "height": 216
+  },
+  {
+    "name": "Tooltip",
+    "kind": "components",
+    "group": "Status",
+    "subtitle": "",
+    "width": null,
+    "height": 118
+  },
+  {
+    "name": "TopBar",
+    "kind": "components",
+    "group": "Navigation",
+    "subtitle": "",
+    "width": null,
+    "height": 164
+  }
+]

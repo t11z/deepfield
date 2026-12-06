@@ -1,0 +1,17 @@
+<!-- @dsCard group="Aktionen" height=66 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Link — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {className:'ts-row', style:{gap:28}}, h(T.Link, {href:'#'}, 'Read the guide'), h(T.Link, {href:'#', quiet:true}, 'Explore on GitHub'), h(T.Link, {href:'#', quiet:true, external:true}, 'Live experience'))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

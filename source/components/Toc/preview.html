@@ -1,0 +1,17 @@
+<!-- @dsCard group="Navigation" height=216 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Toc — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {style:{width:208}}, h(T.Toc, {value:'workflow', items:[{id:'workflow', label:'Add the workflow'}, {id:'fail', label:'Fail conditions'}, {id:'exit', label:'Exit codes', level:2}, {id:'cache', label:'Caching'}, {id:'badges', label:'Badges'}]}))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

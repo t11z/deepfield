@@ -1,0 +1,18 @@
+<!-- @dsCard group="Status" height=118 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Tooltip — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div', {className:'ts-row', style:{gap:48, paddingTop:36}}, h(T.Tooltip, {label:'Restart agent', open:true}, h(T.Button, null, 'Hover or focus')),
+  h(T.Tooltip, {label:'Last seen 00:00:04'}, h(T.StatusDot, {tone:'ok', tabIndex:0}, 'Online')))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

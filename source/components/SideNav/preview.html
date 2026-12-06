@@ -1,0 +1,18 @@
+<!-- @dsCard group="Navigation" height=334 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SideNav — preview</title></head>
+<body class="ts-canvas">
+<div id="root"></div>
+<script>
+  var T = window.TSprock, h = React.createElement;
+  function mount() {
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h(T.Register, {value:'compact', style:{width:208}}, h(T.SideNav, {value:'fleet', sections:[{label:'Monitor', items:[{id:'fleet', label:'Fleet'}, {id:'devices', label:'Devices'}, {id:'alerts', label:'Alerts', badge:1}, {id:'updates', label:'Updates'}]},
+  {label:'Manage', items:[{id:'policies', label:'Policies'}, {id:'audit', label:'Audit log'}, {id:'settings', label:'Settings'}]}]}))
+  );
+  }
+  mount();
+</script>
+</body>
+</html>

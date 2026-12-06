@@ -1,4 +1,4 @@
-import { React, cx, useTintStyle } from './util.js';
+import { React, cx, useTint } from './util.js';
 import { Glyph, Tint } from './brand.jsx';
 import { Link } from './actions.jsx';
 
@@ -7,9 +7,9 @@ export function Kicker({ plain, as: Tag = 'div', className, children, ...rest })
 }
 
 export function Hero({ kicker, title, text, actions, art, nav, corner, theme = 'dark', className, style, children, ...rest }) {
-  const tStyle = useTintStyle();
+  const t = useTint();
   return (
-    <section className={cx('ts-hero ts-stage', className)} data-theme={theme} style={{ ...tStyle, ...style }} {...rest}>
+    <section className={cx('ts-hero', className)} data-theme={theme} data-tint={t} data-register="stage" style={style} {...rest}>
       {art ? <div className="ts-hero__art">{art}</div> : null}
       {nav ? <div className="ts-hero__nav">{nav}</div> : null}
       {corner ? <div className="ts-hero__corner">{corner}</div> : null}

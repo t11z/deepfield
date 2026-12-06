@@ -1,7 +1,18 @@
-/* Thomas Sprock — Deep Field component styles. Every colour, radius and space is a token from tokens.css. */
+/* Thomas Sprock — Deep Field component styles · class API 1.1 · MIT License, (c) 2026 Thomas Sprock; name, mark and wordmark are not licensed.
+   Every colour, radius and space is a token from tokens.css. Load after tokens.css. */
 
-/* ── registers: Stage is the default, .ts-compact switches a subtree (or one component) to Compact ── */
-:root, .ts-stage {
+/* ── tint: data-tint="o|b|a|g|k|m" points accent at one step of the spectral series, for the element and everything in it.
+   A data-theme element inside re-declares accent, so the rule follows it there (up to two tints deep; a themed element may also repeat data-tint itself). ── */
+[data-tint="o"] [data-theme]:not([data-tint]), [data-tint] [data-tint="o"] [data-theme]:not([data-tint]), [data-tint="o"][data-tint] { --accent: var(--tint-o); --counter: var(--tint-k); }
+[data-tint="b"] [data-theme]:not([data-tint]), [data-tint] [data-tint="b"] [data-theme]:not([data-tint]), [data-tint="b"][data-tint] { --accent: var(--tint-b); --counter: var(--tint-k); }
+[data-tint="a"] [data-theme]:not([data-tint]), [data-tint] [data-tint="a"] [data-theme]:not([data-tint]), [data-tint="a"][data-tint] { --accent: var(--tint-a); --counter: var(--tint-k); }
+[data-tint="g"] [data-theme]:not([data-tint]), [data-tint] [data-tint="g"] [data-theme]:not([data-tint]), [data-tint="g"][data-tint] { --accent: var(--tint-g); --counter: var(--tint-o); }
+[data-tint="k"] [data-theme]:not([data-tint]), [data-tint] [data-tint="k"] [data-theme]:not([data-tint]), [data-tint="k"][data-tint] { --accent: var(--tint-k); --counter: var(--tint-o); }
+[data-tint="m"] [data-theme]:not([data-tint]), [data-tint] [data-tint="m"] [data-theme]:not([data-tint]), [data-tint="m"][data-tint] { --accent: var(--tint-m); --counter: var(--tint-o); }
+
+/* ── registers: Stage is the default; data-register="compact" (or the class ts-compact) switches a subtree or one component to Compact,
+   data-register="stage" (or ts-stage) switches back ── */
+:root, .ts-stage, [data-register="stage"] {
   --ts-ctl-h: 42px; --ts-ctl-px: 22px; --ts-ctl-font: 500 14px/20px var(--font-body);
   --ts-field-h: 44px; --ts-field-r: var(--radius-sm); --ts-field-font: 400 15px/22px var(--font-body);
   --ts-panel-r: var(--radius-lg); --ts-panel-pad: var(--space-5);
@@ -14,7 +25,7 @@
   --ts-row: 44px; --ts-cell-px: var(--space-4); --ts-gap: var(--space-5);
   --ts-chip-h: 26px; --ts-box: 18px; --ts-nav-h: 36px;
 }
-.ts-compact {
+.ts-compact, [data-register="compact"] {
   --ts-ctl-h: 30px; --ts-ctl-px: 14px; --ts-ctl-font: 600 13px/20px var(--font-body);
   --ts-field-h: 30px; --ts-field-r: var(--radius-xs); --ts-field-font: 400 13px/20px var(--font-body);
   --ts-panel-r: var(--radius-sm); --ts-panel-pad: 14px;
@@ -34,6 +45,7 @@
 .ts-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 .ts-stack { display: flex; flex-direction: column; gap: var(--space-4); }
 .ts-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start; }
+.ts-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ts-label { font: var(--ts-label); letter-spacing: var(--ts-label-ls); text-transform: uppercase; color: var(--muted); }
 .ts-btn:focus-visible, .ts-iconbtn:focus-visible, .ts-link:focus-visible, .ts-seg__opt:focus-visible, .ts-chip:focus-visible,
 .ts-tabs__tab:focus-visible, .ts-sidenav__item:focus-visible, .ts-topbar__link:focus-visible, .ts-toc__link:focus-visible,
@@ -55,6 +67,7 @@
 .ts-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .ts-scene__fallback { position: absolute; inset: 0; display: grid; place-items: center; }
 .ts-scene__fallback .ts-motif { width: 72%; }
+.ts-scene[data-scene-live] > .ts-scene__fallback { display: none; }
 
 /* ── actions ── */
 .ts-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--ts-ctl-h); padding: 0 var(--ts-ctl-px);
@@ -135,7 +148,7 @@ button.ts-chip:hover { border-color: var(--ink); }
 .ts-avatar { width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1px solid var(--line-strong); display: inline-grid; place-items: center; font: 500 10px/1 var(--font-mono); letter-spacing: .04em; color: var(--ink); background: var(--glass); }
 .ts-avatar--lg { width: 40px; height: 40px; font-size: 13px; }
 .ts-callout { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); background: var(--glass); border-radius: var(--radius-sm); padding: 12px 14px; font: var(--ts-small); font-size: 14px; line-height: 22px; color: var(--ink-soft); }
-.ts-compact .ts-callout, .ts-callout.ts-compact { font-size: 13px; line-height: 20px; padding: 10px 12px; }
+:is(.ts-compact, [data-register="compact"]) .ts-callout, .ts-callout:is(.ts-compact, [data-register="compact"]) { font-size: 13px; line-height: 20px; padding: 10px 12px; }
 .ts-callout__icon { flex: none; margin-top: 3px; color: var(--accent); }
 .ts-callout--ok .ts-callout__icon { color: var(--ok); }
 .ts-callout--alert .ts-callout__icon { color: var(--alert); }
@@ -209,10 +222,11 @@ button.ts-chip:hover { border-color: var(--ink); }
 
 /* ── surfaces ── */
 .ts-panel { background: var(--glass); border: 1px solid var(--line); border-radius: var(--ts-panel-r); overflow: hidden; min-width: 0; }
-.ts-compact .ts-panel, .ts-panel.ts-compact { background: var(--surface); }
-.ts-stage .ts-panel:not(.ts-compact), .ts-panel.ts-stage { background: var(--glass); }
+:is(.ts-compact, [data-register="compact"]) .ts-panel, .ts-panel:is(.ts-compact, [data-register="compact"]) { background: var(--surface); }
+:is(.ts-stage, [data-register="stage"]) .ts-panel:not(:is(.ts-compact, [data-register="compact"])), .ts-panel:is(.ts-stage, [data-register="stage"]) { background: var(--glass); }
 .ts-panel__head { display: flex; align-items: center; gap: var(--space-2); padding: var(--ts-panel-pad) var(--ts-panel-pad) 0; }
-.ts-compact .ts-panel__head, .ts-panel.ts-compact > .ts-panel__head { min-height: 44px; padding: 0 var(--ts-panel-pad); border-bottom: 1px solid var(--line); }
+:is(.ts-compact, [data-register="compact"]) .ts-panel__head, .ts-panel:is(.ts-compact, [data-register="compact"]) > .ts-panel__head { min-height: 44px; padding: 0 var(--ts-panel-pad); border-bottom: 1px solid var(--line); }
+:is(.ts-stage, [data-register="stage"]) .ts-panel:not(:is(.ts-compact, [data-register="compact"])) > .ts-panel__head, .ts-panel:is(.ts-stage, [data-register="stage"]) > .ts-panel__head { min-height: 0; padding: var(--ts-panel-pad) var(--ts-panel-pad) 0; border-bottom: 0; }
 .ts-panel__title { margin: 0; font: var(--ts-title); letter-spacing: var(--ts-title-ls); color: var(--ink); }
 .ts-panel__actions { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); }
 .ts-panel__body { padding: var(--ts-panel-pad); font: var(--ts-text); }
@@ -240,7 +254,7 @@ button.ts-chip:hover { border-color: var(--ink); }
 .ts-brand { display: inline-flex; align-items: center; gap: 10px; font: 400 15px/22px var(--font-display); color: var(--ink); text-decoration: none; white-space: nowrap; }
 .ts-brand__sub { color: var(--muted); }
 .ts-topbar { display: flex; align-items: center; gap: var(--space-6); height: 56px; padding: 0 var(--space-8); border-bottom: 1px solid var(--line); font: 400 14px/20px var(--font-body); }
-.ts-compact .ts-topbar, .ts-topbar.ts-compact { height: 52px; padding: 0 var(--space-5); font-size: 13px; }
+:is(.ts-compact, [data-register="compact"]) .ts-topbar, .ts-topbar:is(.ts-compact, [data-register="compact"]) { height: 52px; padding: 0 var(--space-5); font-size: 13px; }
 .ts-topbar--bare { border-bottom: 0; }
 .ts-topbar__links { display: flex; gap: var(--space-6); align-self: stretch; }
 .ts-topbar__link { display: inline-flex; align-items: center; color: var(--ink-soft); text-decoration: none; box-shadow: inset 0 -2px 0 transparent; cursor: pointer; }

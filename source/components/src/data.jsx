@@ -4,7 +4,7 @@ export function Table({ columns = [], rows = [], rowKey = 'id', selectedKey, onS
   const cell = (c) => cx(c.lead && 'ts-table__lead', c.mono && 'ts-table__mono', c.align === 'right' && 'ts-table__right');
   return (
     <table className={cx('ts-table', onSelect && 'ts-table--selectable', reg(size), className)} {...rest}>
-      {caption ? <caption style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>{caption}</caption> : null}
+      {caption ? <caption className="ts-sr">{caption}</caption> : null}
       <thead><tr>{columns.map((c) => <th key={c.key} scope="col" className={c.align === 'right' ? 'ts-table__right' : undefined} style={c.width ? { width: c.width } : undefined}>{c.label}</th>)}</tr></thead>
       <tbody>
         {rows.map((row, i) => {

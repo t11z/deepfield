@@ -10,7 +10,7 @@
   ReactDOM.createRoot(document.getElementById('root')).render(
 h('div', {style:{display:'grid', gridTemplateColumns:'1fr 1fr', gap:20}},
   h('div', {className:'ts-stack', style:{gap:8}}, h(T.Scene, {variant:'pulsar', style:{height:320, borderRadius:20}}), h('div', {className:'ts-label'}, 'variant="pulsar"')),
-  h('div', {className:'ts-stack', style:{gap:8}}, h(T.Tint, {tint:'k'}, h(T.Scene, {style:{height:320, borderRadius:20}})), h('div', {className:'ts-label'}, 'variant="core" · Tint K')))
+  h('div', {className:'ts-stack', style:{gap:8}}, h(T.Tint, {tint:'k'}, h(T.Scene, {variant:'core', style:{height:320, borderRadius:20}})), h('div', {className:'ts-label'}, 'variant="core" · Tint K')))
   );
   }
   /* Scene needs three.js r158 on the page; without it the SVG motif stands in */
